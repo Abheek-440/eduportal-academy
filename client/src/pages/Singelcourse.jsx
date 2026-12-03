@@ -112,7 +112,14 @@ const SingleCourse = () => {
             }
           } catch (verifyErr) {
             console.error(verifyErr);
-            alert(verifyErr.response?.data?.message || "Payment verification failed!");
+            if (verifyErr.response?.status === 401) {
+              localStorage.removeItem("token");
+              localStorage.removeItem("user");
+              alert("Your session has expired. Please login again.");
+              navigate("/login");
+            } else {
+              alert(verifyErr.response?.data?.message || "Payment verification failed!");
+            }
           } finally {
             setPaying(false);
           }
@@ -143,7 +150,14 @@ const SingleCourse = () => {
       razorpay.open();
     } catch (err) {
       console.error(err);
-      alert(err.response?.data?.message || "Failed to initiate Razorpay checkout!");
+      if (err.response?.status === 401) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        alert("Your session has expired. Please login again.");
+        navigate("/login");
+      } else {
+        alert(err.response?.data?.message || "Failed to initiate Razorpay checkout!");
+      }
       setPaying(false);
     }
   };
