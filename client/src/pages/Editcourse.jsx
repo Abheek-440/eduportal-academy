@@ -110,8 +110,8 @@ const EditCourse = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <h2 className="text-3xl font-bold mb-6 text-center">Edit Course</h2>
+    <div className="max-w-4xl mx-auto px-4 py-8 pt-28">
+      <h2 className="text-3xl font-bold mb-6 text-center text-[#f3c46b]">Edit Course</h2>
 
       <CourseForm
         formData={formData}
@@ -123,10 +123,10 @@ const EditCourse = () => {
 
       {previewImages.length > 0 ? (
         <div className="mt-6">
-          <h3 className="font-bold mb-2">New Images</h3>
+          <h3 className="font-bold mb-2 text-[#faf6ee]">New Images</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {previewImages.map((img, index) => (
-              <div key={index} className="w-full h-32 bg-slate-950/80 rounded-lg border border-cyan-500/30 overflow-hidden flex items-center justify-center p-1">
+              <div key={index} className="w-full h-32 skeuo-well overflow-hidden flex items-center justify-center p-1">
                 <img
                   src={img}
                   alt="preview"
@@ -139,10 +139,10 @@ const EditCourse = () => {
       ) : (
         oldImages.length > 0 && (
           <div className="mt-6">
-            <h3 className="font-bold mb-2">Old Images</h3>
+            <h3 className="font-bold mb-2 text-[#faf6ee]">Old Images</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {oldImages.map((img, index) => (
-                <div key={index} className="w-full h-32 bg-slate-950/80 rounded-lg border border-cyan-500/30 overflow-hidden flex items-center justify-center p-1">
+                <div key={index} className="w-full h-32 skeuo-well overflow-hidden flex items-center justify-center p-1">
                   <img
                     src={getImageUrl(img)}
                     onError={handleImageError}

@@ -163,17 +163,17 @@ const SingleCourse = () => {
         {/* Back Button */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-cyan-400 mb-6 hover:text-cyan-200 transition-colors font-medium"
+          className="inline-flex items-center gap-2 text-[#f3c46b] mb-6 hover:text-[#ffe19c] transition-colors font-medium"
         >
           <FaArrowLeft /> Back to Courses
         </Link>
 
-        <div className="glass-card rounded-3xl shadow-xl p-6 md:p-10 grid md:grid-cols-2 gap-8 border border-cyan-500/30">
+        <div className="skeuo-card rounded-3xl p-6 md:p-10 grid md:grid-cols-2 gap-8">
 
           {/* LEFT: IMAGE SECTION */}
           <div>
             {/* Main Image */}
-            <div className="w-full h-80 bg-slate-950/80 rounded-2xl shadow-md mb-4 border border-cyan-500/20 overflow-hidden flex items-center justify-center">
+            <div className="w-full h-80 skeuo-well rounded-2xl mb-4 overflow-hidden flex items-center justify-center p-2">
               <img
                 src={getImageUrl(course.images?.[activeImage])}
                 onError={handleImageError}
@@ -191,11 +191,11 @@ const SingleCourse = () => {
                     src={getImageUrl(img)}
                     onError={handleImageError}
                     onClick={() => setActiveImage(index)}
-                    className={`w-20 h-20 object-contain bg-slate-950/80 p-1 rounded-lg cursor-pointer border-2 transition 
+                    className={`w-20 h-20 object-contain skeuo-well p-1 rounded-lg cursor-pointer border-2 transition 
                       ${
                         activeImage === index
-                          ? "border-cyan-400"
-                          : "border-white/10"
+                          ? "border-[#e6b45c]"
+                          : "border-black/70 opacity-75 hover:opacity-100"
                       }`}
                   />
                 ))}
@@ -206,36 +206,36 @@ const SingleCourse = () => {
           {/* RIGHT: DETAILS */}
           <div className="flex flex-col justify-between">
             <div>
-              <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-sky-400 mb-4">
+              <h2 className="text-3xl font-bold text-[#faf6ee] mb-4">
                 {course.title}
               </h2>
 
-              <p className="mb-2 text-slate-200">
-                <span className="font-semibold text-cyan-400">Instructor:</span>{" "}
+              <p className="mb-2 text-[#e8e1d5]">
+                <span className="font-semibold text-[#f3c46b]">Instructor:</span>{" "}
                 {course.instructor}
               </p>
 
-              <p className="mb-2 text-slate-200">
-                <span className="font-semibold text-cyan-400">Duration:</span>{" "}
+              <p className="mb-2 text-[#e8e1d5]">
+                <span className="font-semibold text-[#f3c46b]">Duration:</span>{" "}
                 {course.duration}
               </p>
 
-              <p className="mb-2 text-slate-200">
-                <span className="font-semibold text-cyan-400">Category:</span>{" "}
+              <p className="mb-2 text-[#e8e1d5]">
+                <span className="font-semibold text-[#f3c46b]">Category:</span>{" "}
                 {course.category}
               </p>
 
-              <p className="mb-4 text-slate-300 leading-relaxed">
-                <span className="font-semibold text-cyan-400 block mb-1">Description:</span>{" "}
+              <p className="mb-4 text-[#d6cfc2] leading-relaxed">
+                <span className="font-semibold text-[#f3c46b] block mb-1">Description:</span>{" "}
                 {course.description}
               </p>
 
               {/* Price */}
               <div className="flex items-center gap-3 mb-6">
-                <div className="text-3xl font-extrabold text-cyan-400 drop-shadow-[0_0_10px_rgba(56,189,248,0.3)]">
+                <div className="text-3xl font-extrabold text-[#f3c46b]">
                   ₹{course.price}
                 </div>
-                <span className="text-xs bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 px-3 py-1 rounded-full font-semibold flex items-center gap-1">
+                <span className="text-xs skeuo-badge px-3 py-1 flex items-center gap-1">
                   <FaLock className="text-xs text-emerald-400" /> Secure Payment via Razorpay
                 </span>
               </div>
@@ -246,7 +246,7 @@ const SingleCourse = () => {
               {isEnrolled ? (
                 <button
                   disabled
-                  className="bg-slate-800 border border-emerald-500/40 text-emerald-400 font-bold px-6 py-3 rounded-xl flex items-center gap-2 cursor-default shadow-md"
+                  className="skeuo-well border border-emerald-500/40 text-emerald-400 font-bold px-6 py-3 rounded-xl flex items-center gap-2 cursor-default"
                 >
                   <FaCheckCircle className="text-lg" /> Enrolled & Active
                 </button>
@@ -254,7 +254,7 @@ const SingleCourse = () => {
                 <button
                   disabled={paying}
                   onClick={handlePayment}
-                  className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all flex items-center gap-2 hover:scale-[1.02] disabled:opacity-50"
+                  className="skeuo-btn-emerald px-6 py-3 flex items-center gap-2 disabled:opacity-50"
                 >
                   {paying ? (
                     <>
@@ -272,14 +272,14 @@ const SingleCourse = () => {
 
               <Link
                 to={course.createdBy ? `/chat?userId=${course.createdBy}` : "/chat"}
-                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all flex items-center gap-2"
+                className="skeuo-btn-cobalt px-6 py-3 flex items-center gap-2"
               >
                 <span>💬 Chat with Teacher</span>
               </Link>
 
               <Link
                 to={`/notebook-lm?courseId=${course._id}`}
-                className="bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all flex items-center gap-2"
+                className="btn-primary px-6 py-3 flex items-center gap-2"
               >
                 <span>✨ Open in Quiz AI</span>
               </Link>
@@ -288,7 +288,7 @@ const SingleCourse = () => {
               {(currentUser.role === "admin" || currentUser.role === "instructor" || currentUser.role === "teacher" || currentUser.id === course.createdBy) && currentUser.role !== "student" && (
                 <Link
                   to={`/edit-course/${course._id}`}
-                  className="bg-cyan-950/60 border border-cyan-400/40 text-cyan-300 font-semibold px-6 py-3 rounded-xl hover:bg-cyan-500 hover:text-black transition-all"
+                  className="btn-secondary px-6 py-3"
                 >
                   Edit Course
                 </Link>
@@ -296,7 +296,7 @@ const SingleCourse = () => {
 
               <Link
                 to="/"
-                className="bg-slate-800 hover:bg-slate-700 text-white px-6 py-3 rounded-xl border border-white/10 transition-colors"
+                className="btn-secondary px-6 py-3"
               >
                 Back to Home
               </Link>

@@ -35,16 +35,16 @@ const Navbar = () => {
   };
 
   const linkClass =
-    "text-slate-200 hover:text-cyan-400 font-medium transition-colors duration-200 relative group text-sm flex items-center gap-1.5 py-1";
+    "text-[#e8e1d5] hover:text-[#f3c46b] font-medium transition-colors duration-200 relative group text-sm flex items-center gap-1.5 py-1 [text-shadow:0_-1px_0_rgba(0,0,0,0.85)]";
   const hoverUnderline = (
-    <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full rounded-full"></span>
+    <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-[#f3c46b] to-[#c8872a] transition-all duration-300 group-hover:w-full rounded-full"></span>
   );
 
   return (
     <div className="sticky top-2 sm:top-4 z-50 px-2 sm:px-4 w-full">
-      <nav className="glass-card max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center animate-slide-up opacity-0 relative">
-        
-        {/* Logo */}
+      <nav className="skeuo-card max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center animate-slide-up opacity-0 relative">
+
+        {/* Embossed Brass & Steel Logo */}
         <div
           onClick={() => {
             navigate("/");
@@ -52,15 +52,15 @@ const Navbar = () => {
           }}
           className="cursor-pointer flex items-center shrink-0 select-none group"
         >
-          <span className="text-xl sm:text-2xl font-extrabold tracking-tight font-sans bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(56,189,248,0.4)]">
+          <span className="text-xl sm:text-2xl font-extrabold tracking-tight font-sans text-[#faf6ee] drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]">
             Eduportal
           </span>
-          <span className="ml-1.5 text-base sm:text-lg font-serif font-semibold tracking-wider text-amber-400 group-hover:text-amber-300 transition-colors">
+          <span className="ml-1.5 text-base sm:text-lg font-serif font-semibold tracking-wider text-[#f3c46b] group-hover:text-[#ffe19c] transition-colors drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]">
             Academy
           </span>
         </div>
 
-        {/* Desktop Menu (Hidden on Mobile) */}
+        {/* Desktop Menu */}
         <div className="hidden md:flex gap-6 items-center">
           <Link to="/" className={linkClass}>
             Home {hoverUnderline}
@@ -74,36 +74,37 @@ const Navbar = () => {
           >
             <Link
               to="/ai-features"
-              className="text-cyan-300 hover:text-cyan-100 font-semibold transition-colors duration-200 relative group text-sm flex items-center gap-1.5 bg-cyan-500/15 px-3.5 py-1 rounded-full border border-cyan-400/40 shadow-[0_0_15px_rgba(56,189,248,0.3)]"
+              className="skeuo-badge px-3.5 py-1.5 text-sm flex items-center gap-1.5 hover:brightness-110 transition-all"
             >
-              <HiSparkles className="text-cyan-400 text-sm animate-pulse" />
+              <HiSparkles className="text-[#f3c46b] text-sm" />
               <span>AI Features</span>
               <FaChevronDown
                 className={`text-[10px] transition-transform duration-200 ${
                   aiMenuOpen ? "rotate-180" : ""
                 }`}
               />
-              {hoverUnderline}
             </Link>
 
-            {/* Dropdown Menu Container */}
+            {/* Skeuomorphic Dropdown Panel */}
             <div
-              className={`absolute top-full left-0 pt-1.5 w-64 transition-all duration-200 z-50 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 ${
+              className={`absolute top-full left-0 pt-2 w-64 transition-all duration-200 z-50 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 ${
                 aiMenuOpen
                   ? "opacity-100 visible translate-y-0"
                   : "opacity-0 invisible -translate-y-2 pointer-events-none"
               }`}
             >
-              <div className="rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-cyan-500/30 p-2 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+              <div className="skeuo-card p-2 space-y-1">
                 <Link
                   to="/ai-features?feature=notebooklm"
                   onClick={() => setAiMenuOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-cyan-500/20 transition-colors"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#f5f0e6] hover:bg-black/40 hover:shadow-inner transition-all"
                 >
-                  <FaBrain className="text-cyan-400 text-base" />
+                  <div className="w-8 h-8 rounded-lg skeuo-well flex items-center justify-center">
+                    <FaBrain className="text-[#f3c46b] text-sm" />
+                  </div>
                   <div>
                     <div className="text-xs font-bold">Quiz AI</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-[#a9a295]">
                       AI-generated quizzes
                     </div>
                   </div>
@@ -112,12 +113,14 @@ const Navbar = () => {
                 <Link
                   to="/ai-features?feature=aibot"
                   onClick={() => setAiMenuOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-purple-500/20 transition-colors"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#f5f0e6] hover:bg-black/40 hover:shadow-inner transition-all"
                 >
-                  <FaRobot className="text-purple-400 text-base" />
+                  <div className="w-8 h-8 rounded-lg skeuo-well flex items-center justify-center">
+                    <FaRobot className="text-sky-400 text-sm" />
+                  </div>
                   <div>
                     <div className="text-xs font-bold">AI Course Bot</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-[#a9a295]">
                       Learning Assistant
                     </div>
                   </div>
@@ -126,12 +129,14 @@ const Navbar = () => {
                 <Link
                   to="/ai-features?feature=resume"
                   onClick={() => setAiMenuOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-emerald-500/20 transition-colors"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#f5f0e6] hover:bg-black/40 hover:shadow-inner transition-all"
                 >
-                  <FaFileAlt className="text-emerald-400 text-base" />
+                  <div className="w-8 h-8 rounded-lg skeuo-well flex items-center justify-center">
+                    <FaFileAlt className="text-emerald-400 text-sm" />
+                  </div>
                   <div>
                     <div className="text-xs font-bold">Resume Analyzer</div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-[#a9a295]">
                       Document Evaluation
                     </div>
                   </div>
@@ -151,7 +156,7 @@ const Navbar = () => {
           </Link>
 
           {token && (
-            <div className="flex items-center gap-5 border-l border-white/10 pl-5 ml-1">
+            <div className="flex items-center gap-5 border-l border-black/70 shadow-[-1px_0_0_rgba(255,255,255,0.08)] pl-5 ml-1">
               <Link to="/chat" className={linkClass}>
                 Chat {hoverUnderline}
               </Link>
@@ -159,19 +164,19 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Desktop Auth / Actions (Hidden on Mobile) */}
+        {/* Desktop Auth / Actions */}
         <div className="hidden md:flex items-center gap-4">
           {(user?.role === "admin" || user?.role === "instructor") && (
-            <div className="hidden lg:flex items-center gap-4 mr-2 border-r border-white/10 pr-4">
+            <div className="hidden lg:flex items-center gap-4 mr-2 border-r border-black/70 pr-4">
               <Link
                 to="/create-live-class"
-                className="text-xs font-semibold text-cyan-400 hover:text-cyan-200 transition-colors uppercase tracking-wider"
+                className="text-xs font-semibold text-[#f3c46b] hover:text-[#ffe19c] transition-colors uppercase tracking-wider"
               >
                 Live+
               </Link>
               <Link
                 to="/add-course"
-                className="text-xs font-semibold text-cyan-400 hover:text-cyan-200 transition-colors uppercase tracking-wider"
+                className="text-xs font-semibold text-[#f3c46b] hover:text-[#ffe19c] transition-colors uppercase tracking-wider"
               >
                 Course+
               </Link>
@@ -198,17 +203,17 @@ const Navbar = () => {
 
           {!token ? (
             <div className="flex gap-3">
-              <Link to="/login" className="btn-secondary py-2 px-5 text-sm">
+              <Link to="/login" className="btn-secondary py-2 px-5 text-xs">
                 Login
               </Link>
-              <Link to="/register" className="btn-primary py-2 px-5 text-sm">
+              <Link to="/register" className="btn-primary py-2 px-5 text-xs">
                 Get Started
               </Link>
             </div>
           ) : (
             <button
               onClick={logout}
-              className="btn-secondary py-2 px-5 text-sm hover:text-red-600 hover:border-red-200 ml-2"
+              className="btn-secondary py-2 px-5 text-xs hover:text-red-400 ml-2"
             >
               Logout
             </button>
@@ -233,7 +238,7 @@ const Navbar = () => {
                   ? "/instructor-dashboard"
                   : "/student-dashboard"
               }
-              className="text-xs bg-cyan-950 text-cyan-300 border border-cyan-500/40 px-2.5 py-1 rounded-xl font-semibold line-clamp-1 max-w-[110px]"
+              className="skeuo-badge text-xs px-3 py-1.5 line-clamp-1 max-w-[110px]"
             >
               Dashboard
             </Link>
@@ -241,7 +246,7 @@ const Navbar = () => {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-cyan-400 hover:text-white bg-slate-900 border border-cyan-500/30 rounded-xl transition-all"
+            className="btn-secondary p-2 rounded-xl"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? (
@@ -252,42 +257,40 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Navigation Drawer / Dropdown */}
+        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 mt-3 p-4 bg-slate-900/95 backdrop-blur-2xl border border-cyan-500/40 rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.8)] z-50 flex flex-col gap-3 animate-fade-in text-sm">
-            
+          <div className="md:hidden absolute top-full left-0 right-0 mt-3 p-4 skeuo-card z-50 flex flex-col gap-3 animate-fade-in text-sm">
             <Link
               to="/"
               onClick={closeMobileMenu}
-              className="px-4 py-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 font-semibold transition-colors flex items-center justify-between"
+              className="px-4 py-2.5 rounded-xl text-[#f5f0e6] hover:bg-black/40 font-semibold transition-colors flex items-center justify-between"
             >
               <span>🏠 Home</span>
             </Link>
 
-            {/* Mobile AI Features Section */}
-            <div className="bg-slate-950/80 p-3 rounded-2xl border border-cyan-500/20 space-y-2">
-              <div className="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+            <div className="skeuo-well p-3 space-y-2">
+              <div className="text-xs font-bold text-[#f3c46b] flex items-center gap-1.5">
                 <HiSparkles /> AI Smart Features
               </div>
               <div className="grid grid-cols-1 gap-1 pl-2">
                 <Link
                   to="/ai-features?feature=notebooklm"
                   onClick={closeMobileMenu}
-                  className="py-1.5 text-xs text-slate-300 hover:text-cyan-300 flex items-center gap-2"
+                  className="py-1.5 text-xs text-[#d6cfc2] hover:text-[#f3c46b] flex items-center gap-2"
                 >
-                  <FaBrain className="text-cyan-400" /> Quiz AI
+                  <FaBrain className="text-[#f3c46b]" /> Quiz AI
                 </Link>
                 <Link
                   to="/ai-features?feature=aibot"
                   onClick={closeMobileMenu}
-                  className="py-1.5 text-xs text-slate-300 hover:text-purple-300 flex items-center gap-2"
+                  className="py-1.5 text-xs text-[#d6cfc2] hover:text-sky-300 flex items-center gap-2"
                 >
-                  <FaRobot className="text-purple-400" /> AI Course Bot
+                  <FaRobot className="text-sky-400" /> AI Course Bot
                 </Link>
                 <Link
                   to="/ai-features?feature=resume"
                   onClick={closeMobileMenu}
-                  className="py-1.5 text-xs text-slate-300 hover:text-emerald-300 flex items-center gap-2"
+                  className="py-1.5 text-xs text-[#d6cfc2] hover:text-emerald-300 flex items-center gap-2"
                 >
                   <FaFileAlt className="text-emerald-400" /> Resume Analyzer
                 </Link>
@@ -297,7 +300,7 @@ const Navbar = () => {
             <Link
               to="/about"
               onClick={closeMobileMenu}
-              className="px-4 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 font-medium"
+              className="px-4 py-2 rounded-xl text-[#f5f0e6] hover:bg-black/40 font-medium"
             >
               ℹ️ About Us
             </Link>
@@ -305,7 +308,7 @@ const Navbar = () => {
             <Link
               to="/contact"
               onClick={closeMobileMenu}
-              className="px-4 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 font-medium"
+              className="px-4 py-2 rounded-xl text-[#f5f0e6] hover:bg-black/40 font-medium"
             >
               📞 Contact Us
             </Link>
@@ -313,7 +316,7 @@ const Navbar = () => {
             <Link
               to="/live-classes"
               onClick={closeMobileMenu}
-              className="px-4 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/5 font-medium"
+              className="px-4 py-2 rounded-xl text-[#f5f0e6] hover:bg-black/40 font-medium"
             >
               📹 Live Interactive Classes
             </Link>
@@ -322,23 +325,22 @@ const Navbar = () => {
               <Link
                 to="/chat"
                 onClick={closeMobileMenu}
-                className="px-4 py-2 rounded-xl text-cyan-300 font-semibold bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-between"
+                className="px-4 py-2 rounded-xl text-[#f3c46b] font-semibold skeuo-well flex items-center justify-between"
               >
                 <span className="flex items-center gap-2">
                   <FaComments /> Direct Chat
                 </span>
-                <span className="text-[10px] bg-cyan-500 text-black px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] skeuo-btn-emerald px-2 py-0.5 rounded-full font-bold">
                   Live
                 </span>
               </Link>
             )}
 
-            {/* Role Dashboards & Create Shortcuts */}
             {user?.role === "student" && (
               <Link
                 to="/student-dashboard"
                 onClick={closeMobileMenu}
-                className="px-4 py-2.5 rounded-xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 text-white flex items-center gap-2 shadow-md"
+                className="btn-primary px-4 py-2.5 text-xs flex items-center gap-2"
               >
                 <FaGraduationCap /> Student Dashboard
               </Link>
@@ -351,7 +353,7 @@ const Navbar = () => {
                 <Link
                   to="/instructor-dashboard"
                   onClick={closeMobileMenu}
-                  className="px-4 py-2.5 rounded-xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white flex items-center gap-2 shadow-md"
+                  className="btn-primary px-4 py-2.5 text-xs flex items-center gap-2 w-full"
                 >
                   <FaChalkboardTeacher /> Teacher Dashboard
                 </Link>
@@ -359,14 +361,14 @@ const Navbar = () => {
                   <Link
                     to="/add-course"
                     onClick={closeMobileMenu}
-                    className="flex-1 py-2 bg-purple-950 border border-purple-500/40 text-purple-300 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1"
+                    className="flex-1 btn-secondary py-2 text-xs flex items-center justify-center gap-1"
                   >
                     <FaPlus /> Add Course
                   </Link>
                   <Link
                     to="/create-live-class"
                     onClick={closeMobileMenu}
-                    className="flex-1 py-2 bg-rose-950 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1"
+                    className="flex-1 btn-secondary py-2 text-xs flex items-center justify-center gap-1"
                   >
                     <FaVideo /> Live Class
                   </Link>
@@ -378,14 +380,13 @@ const Navbar = () => {
               <Link
                 to="/admin-dashboard"
                 onClick={closeMobileMenu}
-                className="px-4 py-2.5 rounded-xl font-bold bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 flex items-center gap-2 shadow-md"
+                className="btn-primary px-4 py-2.5 text-xs flex items-center gap-2"
               >
                 <FaShieldAlt /> Admin Dashboard
               </Link>
             )}
 
-            {/* Auth Buttons */}
-            <div className="pt-2 border-t border-white/10 flex gap-2">
+            <div className="pt-2 border-t border-black/70 flex gap-2">
               {!token ? (
                 <>
                   <Link
@@ -406,16 +407,14 @@ const Navbar = () => {
               ) : (
                 <button
                   onClick={logout}
-                  className="w-full py-2.5 bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/40 rounded-xl text-xs font-bold transition-all"
+                  className="w-full skeuo-btn-crimson py-2.5 text-xs"
                 >
                   Logout Account
                 </button>
               )}
             </div>
-
           </div>
         )}
-
       </nav>
     </div>
   );

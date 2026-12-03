@@ -67,23 +67,25 @@ const CourseChatbot = () => {
     };
 
     return (
-        <div className="min-h-screen bg-black/40 px-4 py-10">
-            <div className="max-w-4xl mx-auto glass-card rounded-2xl shadow-xl overflow-hidden">
-                <div className="bg-primary text-white p-5 flex items-center gap-3">
-                    <FaRobot className="text-3xl" />
+        <div className="min-h-screen skeuo-bg-ai px-4 py-10 pt-24">
+            <div className="max-w-4xl mx-auto skeuo-card overflow-hidden">
+                <div className="skeuo-leather p-5 flex items-center gap-3 rounded-none border-x-0 border-t-0">
+                    <div className="w-11 h-11 rounded-xl skeuo-well flex items-center justify-center">
+                        <FaRobot className="text-2xl text-[#f3c46b]" />
+                    </div>
 
                     <div>
-                        <h1 className="text-2xl font-bold">
+                        <h1 className="text-2xl font-bold text-[#faf6ee]">
                             AI Course Recommendation Chatbot
                         </h1>
 
-                        <p className="text-sm text-blue-100">
+                        <p className="text-sm text-[#d6cfc2]">
                             Ask me which course is best for you
                         </p>
                     </div>
                 </div>
 
-                <div className="h-[550px] overflow-y-auto bg-black/40 p-5">
+                <div className="h-[550px] overflow-y-auto skeuo-well m-4 p-5 rounded-2xl">
                     {messages.map((msg, index) => (
                         <div
                             key={index}
@@ -95,9 +97,9 @@ const CourseChatbot = () => {
                                     }`}
                             >
                                 <div
-                                    className={`w-10 h-10 rounded-full flex items-center justify-center ${msg.sender === "user"
-                                            ? "bg-green-600 text-white"
-                                            : "bg-primary text-white"
+                                    className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border shadow-md ${msg.sender === "user"
+                                            ? "skeuo-btn-emerald border-[#34d399]"
+                                            : "bg-gradient-to-b from-[#e0a444] to-[#996012] text-[#191106] border-[#edc06d]"
                                         }`}
                                 >
                                     {msg.sender === "user" ? <FaUser /> : <FaRobot />}
@@ -105,8 +107,8 @@ const CourseChatbot = () => {
 
                                 <div
                                     className={`p-4 rounded-2xl whitespace-pre-line ${msg.sender === "user"
-                                            ? "bg-green-600 text-white"
-                                            : "glass-card border text-white"
+                                            ? "skeuo-btn-emerald text-left font-normal"
+                                            : "skeuo-card text-[#f5f0e6]"
                                         }`}
                                 >
                                     {msg.text}
@@ -116,26 +118,26 @@ const CourseChatbot = () => {
                     ))}
 
                     {loading && (
-                        <p className="text-gray-300 text-sm">
+                        <p className="text-[#d6cfc2] text-sm">
                             AI is typing...
                         </p>
                     )}
                 </div>
 
-                <div className="p-5 border-t glass-card flex gap-3">
+                <div className="p-5 border-t border-black/70 bg-[#1a1e24] flex gap-3">
                     <input
                         type="text"
                         placeholder="Example: I want to learn React"
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={enterSend}
-                        className="flex-1 border border-white/20 bg-black/60 text-white placeholder-gray-400 p-3 rounded-xl outline-none focus:ring-2 focus:ring-primary"
+                        className="input-field flex-1"
                     />
 
                     <button
                         onClick={sendMessage}
                         disabled={loading}
-                        className="bg-primary text-white px-6 rounded-xl hover:brightness-125 flex items-center gap-2 disabled:bg-gray-400 transition-all"
+                        className="btn-primary px-6 rounded-xl flex items-center gap-2 disabled:opacity-50"
                     >
                         <FaPaperPlane />
                         Send

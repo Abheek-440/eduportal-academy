@@ -1,55 +1,55 @@
-import React,{useState} from 'react'
-import axios from 'axios'
-import { useNavigate,useLocation } from 'react-router-dom'
-import { API_BASE_URL } from '../config/apiConfig'
+import React, { useState } from 'react';
+import axios from 'axios';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { API_BASE_URL } from '../config/apiConfig';
 
 const VerifyOtp = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const email = location.state?.email || "";
 
-  const [otp,setOtp] = useState("");
+  const [otp, setOtp] = useState("");
 
-  const hv = async(e)=>{
+  const hv = async (e) => {
     e.preventDefault();
-    if(!email) {
+    if (!email) {
       alert("email missing please register fast...");
       navigate("/register");
       return;
     }
     try {
-      const res = await axios.post(`${API_BASE_URL}/api/auth/verify-otp`,{email,otp});
+      const res = await axios.post(`${API_BASE_URL}/api/auth/verify-otp`, { email, otp });
       alert(res.data.message);
       navigate("/login");
-    } catch(err){
+    } catch (err) {
       console.error(err);
     }
-  }
-  return <>
-  <form
-      onSubmit={hv}
-      className="glass-card p-8 rounded-2xl shadow-card space-y-4"
-    >
-      <h2>Verify otp</h2>
-      <p>otp sent to:{email} </p>
-       <input
-        type="text"
-        placeholder='enter otp'
-        onChange={(e)=>setOtp(e.target.value)}
-        value={otp}
-        className="w-full border p-3 rounded-lg"
-        required
-      />
+  };
 
-      <button 
-      className="w-full glass-card text-black py-3 rounded-lg hover:bg-blue-700 transition"
+  return (
+    <div className="min-h-[calc(100vh-100px)] flex items-center justify-center py-12 px-4">
+      <form
+        onSubmit={hv}
+        className="max-w-md w-full skeuo-leather p-8 space-y-5 relative overflow-hidden"
       >
-        Verify otp
-      </button>
-    </form>
-  
-  
-  </>
-}
+        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#996012] via-[#f3c46b] to-[#996012]"></div>
+        <h2 className="text-2xl font-bold text-[#faf6ee] text-center">Verify OTP</h2>
+        <p className="text-sm text-[#d6cfc2] text-center">OTP sent to: <span className="text-[#f3c46b]">{email}</span></p>
+        <input
+          type="text"
+          placeholder="Enter OTP"
+          onChange={(e) => setOtp(e.target.value)}
+          value={otp}
+          className="input-field"
+          required
+        />
 
-export default VerifyOtp
+        <button className="w-full btn-primary">
+          Verify OTP
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default VerifyOtp;

@@ -47,22 +47,24 @@ const Atsanalyzer = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cover bg-center flex justify-center pt-32 px-4 pb-16">
-      <div className="w-full max-w-4xl glass-card border border-cyan-500/30 rounded-2xl p-8 text-slate-100 shadow-[0_0_30px_rgba(56,189,248,0.2)]">
+    <div className="min-h-screen skeuo-bg-ai flex justify-center pt-28 px-4 pb-16">
+      <div className="w-full max-w-4xl skeuo-card p-8 text-[#f5f0e6]">
         <div className="text-center mb-8">
-          <FaRobot className="text-5xl text-cyan-400 mx-auto mb-3 animate-pulse" />
-          <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-sky-400">
+          <div className="w-16 h-16 skeuo-well rounded-2xl flex items-center justify-center mx-auto mb-3">
+            <FaRobot className="text-4xl text-[#f3c46b]" />
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-[#faf6ee]">
             AI Document & Resume Analyzer
           </h1>
-          <p className="text-slate-300 mt-2">
+          <p className="text-[#d6cfc2] mt-2">
             Upload any PDF or DOCX document (resume, admit card, report, or study material) for detailed AI analysis.
           </p>
         </div>
 
         <form onSubmit={analyzeResume} className="space-y-6">
-          <label className="border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 transition-colors rounded-2xl p-10 flex flex-col items-center cursor-pointer bg-slate-950/50">
-            <FaFileUpload className="text-5xl text-cyan-400 mb-3" />
-            <p className="text-slate-200 font-semibold text-lg">
+          <label className="skeuo-well border-2 border-dashed border-[#c8872a]/50 hover:border-[#f3c46b] transition-colors rounded-2xl p-10 flex flex-col items-center cursor-pointer">
+            <FaFileUpload className="text-5xl text-[#f3c46b] mb-3 drop-shadow" />
+            <p className="text-[#f5f0e6] font-semibold text-lg">
               {resume ? "Change Document File" : "Upload Document (PDF / DOCX)"}
             </p>
             <input
@@ -72,7 +74,7 @@ const Atsanalyzer = () => {
               className="hidden"
             />
             {resume && (
-              <p className="mt-3 text-cyan-300 font-semibold bg-cyan-500/15 px-4 py-1.5 rounded-full border border-cyan-400/40 shadow-[0_0_12px_rgba(56,189,248,0.2)]">
+              <p className="mt-3 skeuo-badge px-4 py-1.5 text-sm">
                 📄 {resume.name}
               </p>
             )}
@@ -81,18 +83,18 @@ const Atsanalyzer = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold py-4 rounded-xl hover:from-sky-400 hover:to-blue-500 transition-colors duration-200 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_30px_rgba(56,189,248,0.5)]"
+            className="w-full btn-primary py-4 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Analyzing document contents, please wait..." : "Analyze Document"}
           </button>
         </form>
 
         {report && (
-          <div className="mt-8 bg-slate-950/60 border border-cyan-500/30 rounded-2xl p-6 shadow-inner animate-slide-up">
-            <h2 className="text-2xl font-bold text-cyan-400 mb-4 border-b border-cyan-500/20 pb-2">
+          <div className="mt-8 skeuo-well rounded-2xl p-6 animate-slide-up">
+            <h2 className="text-2xl font-bold text-[#f3c46b] mb-4 pb-2 border-b border-black/70">
               ATS Analysis Report
             </h2>
-            <pre className="whitespace-pre-wrap text-slate-200 font-sans leading-7 text-base">
+            <pre className="whitespace-pre-wrap text-[#e8e1d5] font-sans leading-7 text-base">
               {report}
             </pre>
           </div>

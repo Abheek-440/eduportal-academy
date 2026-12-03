@@ -30,7 +30,7 @@ import NotebookLMStudio from "./pages/NotebookLMStudio";
 import AIFeatures from "./pages/AIFeatures";
 import { useState, useEffect } from "react";
 
-// Brand Logo formed by two overlapping tilted rotating rhombuses
+// Brand Logo formed by two overlapping tilted rotating rhombuses in brushed antique brass
 const BrandLogo = () => (
   <div className="relative w-20 h-20 mb-5">
     {/* Rhombus 1 rotating clockwise */}
@@ -43,7 +43,7 @@ const BrandLogo = () => (
         <path
           d="M 50,15 L 85,50 L 50,85 L 15,50 Z"
           fill="none"
-          stroke="#38BDF8"
+          stroke="#f3c46b"
           strokeWidth="4"
           strokeLinejoin="round"
         />
@@ -59,7 +59,7 @@ const BrandLogo = () => (
         <path
           d="M 50,15 L 85,50 L 50,85 L 15,50 Z"
           fill="none"
-          stroke="#0284C7"
+          stroke="#c8872a"
           strokeWidth="4.5"
           strokeLinejoin="round"
         />
@@ -112,9 +112,9 @@ const DribbbleCurtain = () => {
         exit={{ x: 0, y: 0 }}
         transition={doorTransition}
         style={{ clipPath: leftClip }}
-        className="absolute inset-0 bg-[#060913] pointer-events-auto shadow-[10px_-10px_30px_rgba(0,0,0,0.8)]"
+        className="absolute inset-0 bg-gradient-to-br from-[#1f242c] via-[#15181e] to-[#0c0e12] pointer-events-auto shadow-[10px_-10px_30px_rgba(0,0,0,0.85)]"
       >
-        {/* Glowing Cyan Seam Line (Left side) */}
+        {/* Brushed Brass Seam Line (Left side) */}
         <svg
           viewBox="0 0 100 100"
           className="absolute inset-0 w-full h-full pointer-events-none"
@@ -123,9 +123,9 @@ const DribbbleCurtain = () => {
           <path
             d="M 0,0 L 30,30 L 60,30 L 45,70 L 72,70 L 100,100"
             fill="none"
-            stroke="#38BDF8"
-            strokeWidth="0.8"
-            className="drop-shadow-[0_0_8px_#38bdf8]"
+            stroke="#c8872a"
+            strokeWidth="0.9"
+            className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
           />
         </svg>
       </motion.div>
@@ -137,9 +137,9 @@ const DribbbleCurtain = () => {
         exit={{ x: 0, y: 0 }}
         transition={doorTransition}
         style={{ clipPath: rightClip }}
-        className="absolute inset-0 bg-[#060913] pointer-events-auto shadow-[-10px_10px_30px_rgba(0,0,0,0.8)]"
+        className="absolute inset-0 bg-gradient-to-tl from-[#1f242c] via-[#15181e] to-[#0c0e12] pointer-events-auto shadow-[-10px_10px_30px_rgba(0,0,0,0.85)]"
       >
-        {/* Glowing Cyan Seam Line (Right side) */}
+        {/* Brushed Brass Seam Line (Right side) */}
         <svg
           viewBox="0 0 100 100"
           className="absolute inset-0 w-full h-full pointer-events-none"
@@ -148,9 +148,9 @@ const DribbbleCurtain = () => {
           <path
             d="M 0,0 L 30,30 L 60,30 L 45,70 L 72,70 L 100,100"
             fill="none"
-            stroke="#38BDF8"
-            strokeWidth="0.8"
-            className="drop-shadow-[0_0_8px_#38bdf8]"
+            stroke="#c8872a"
+            strokeWidth="0.9"
+            className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
           />
         </svg>
       </motion.div>
@@ -161,34 +161,34 @@ const DribbbleCurtain = () => {
         animate={isLoaded ? { opacity: 0, scale: 0.95 } : { opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className="absolute inset-0 flex flex-col items-center justify-center text-white"
+        className="absolute inset-0 flex flex-col items-center justify-center text-[#f5f0e6]"
       >
         <BrandLogo />
 
-        {/* 16 Loading Ticks */}
-        <div className="flex items-center gap-1 border border-white/10 rounded-full px-3 py-2 bg-black/40 mb-3 shadow-inner">
+        {/* 16 Recessed Hardware Gauge Ticks */}
+        <div className="flex items-center gap-1 skeuo-well rounded-full px-3 py-2 mb-3">
           {[...Array(16)].map((_, i) => (
             <div
               key={i}
-              className={`w-1 h-3 rounded-full transition-all duration-150 ${
+              className={`w-1.5 h-3.5 rounded-full transition-all duration-150 ${
                 i < litCount
-                  ? "bg-[#38BDF8] shadow-[0_0_8px_#38bdf8]"
-                  : "bg-white/15"
+                  ? "bg-gradient-to-b from-[#fce09b] to-[#c8872a] shadow-[0_0_6px_rgba(243,196,107,0.75)]"
+                  : "bg-[#090b0e] border border-white/5"
               }`}
             />
           ))}
         </div>
 
         {/* Compile text details */}
-        <div className="flex items-center gap-2 text-[10px] font-mono font-bold tracking-widest text-slate-300 uppercase">
-          <span>Linking</span>
+        <div className="flex items-center gap-2 text-[10px] font-mono font-bold tracking-widest text-[#d6cfc2] uppercase">
+          <span>Opening</span>
           <motion.span
             animate={{ opacity: [0, 1, 0] }}
             transition={{ repeat: Infinity, duration: 1.2 }}
           >
             ...
           </motion.span>
-          <span className="text-[#38BDF8] ml-1">{Math.round(progress)}%</span>
+          <span className="text-[#f3c46b] ml-1">{Math.round(progress)}%</span>
         </div>
       </motion.div>
     </div>

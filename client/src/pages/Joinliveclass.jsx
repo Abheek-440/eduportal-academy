@@ -107,23 +107,23 @@ const JoinLiveClass = () => {
   }
 
   return (
-    <div className="min-h-screen bg-black/40 py-8 px-6 pt-24">
+    <div className="min-h-screen py-8 px-6 pt-28">
       <div className="max-w-7xl mx-auto">
-        <div className="glass-card p-6 rounded-2xl shadow-lg mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-cyan-500/30">
+        <div className="skeuo-leather p-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-cyan-300 mb-2">
+            <h1 className="text-3xl font-bold text-[#f3c46b] mb-2">
               {liveClass.title}
             </h1>
 
-            <p className="text-slate-200 mb-1">
+            <p className="text-[#f5f0e6] mb-1">
               <b>Subject:</b> {liveClass.subject}
             </p>
 
-            <p className="text-slate-200 mb-1">
+            <p className="text-[#f5f0e6] mb-1">
               <b>Teacher:</b> {liveClass.instructorName}
             </p>
 
-            <p className="text-slate-300">
+            <p className="text-[#d6cfc2]">
               <b>Schedule:</b> {liveClass.date} at {liveClass.time}
             </p>
           </div>
@@ -132,14 +132,14 @@ const JoinLiveClass = () => {
             {!joined ? (
               <button
                 onClick={joinMeeting}
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all"
+                className="skeuo-btn-emerald px-6 py-3"
               >
                 Join Meeting
               </button>
             ) : (
               <button
                 onClick={leaveMeeting}
-                className="bg-amber-600 hover:bg-amber-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all"
+                className="btn-primary px-6 py-3"
               >
                 Leave Meeting
               </button>
@@ -148,7 +148,7 @@ const JoinLiveClass = () => {
             {isTeacherOrAdmin && (
               <button
                 onClick={handleDeleteClass}
-                className="bg-rose-600/30 hover:bg-rose-600 border border-rose-500/50 text-rose-300 hover:text-white px-5 py-3 rounded-xl font-bold transition-all flex items-center gap-2"
+                className="skeuo-btn-crimson px-5 py-3 flex items-center gap-2"
                 title="Delete Live Class"
               >
                 <FaTrash /> Delete Class
@@ -159,7 +159,7 @@ const JoinLiveClass = () => {
 
         <div
           ref={containerRef}
-          className="bg-black rounded-2xl min-h-[700px]"
+          className="skeuo-well rounded-2xl min-h-[700px] overflow-hidden"
         ></div>
       </div>
     </div>

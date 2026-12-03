@@ -31,20 +31,15 @@ const ResetPassword = () => {
 
   return (
     <div className="min-h-[calc(100vh-100px)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 animate-fade-in relative">
-      
-      {/* Background decorations */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-indigo-200/50 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-violet-200/50 rounded-full blur-3xl -z-10 animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
-
-      <div className="max-w-md w-full glass-card p-10 space-y-8 relative overflow-hidden">
-        {/* Top gradient bar */}
-        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
+      <div className="max-w-md w-full skeuo-leather p-10 space-y-8 relative overflow-hidden">
+        {/* Brushed Brass Trim Bar */}
+        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#996012] via-[#f3c46b] to-[#996012]"></div>
 
         <div>
-          <h2 className="text-center text-3xl font-extrabold text-white tracking-tight">
+          <h2 className="text-center text-3xl font-extrabold text-[#faf6ee] tracking-tight">
             Reset Password
           </h2>
-          <p className="mt-3 text-center text-sm text-gray-300">
+          <p className="mt-3 text-center text-sm text-[#d6cfc2]">
             Enter the OTP sent to your email and set a new password.
           </p>
         </div>

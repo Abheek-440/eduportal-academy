@@ -53,13 +53,13 @@ const LiveClasses = () => {
   return (
     <div className="min-h-screen pt-28 pb-16 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center mb-10">
+        <div className="skeuo-leather p-6 md:p-8 mb-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-sky-400">
+            <h1 className="text-4xl font-bold text-[#faf6ee]">
               Live Classes
             </h1>
 
-            <p className="text-slate-300 mt-2">
+            <p className="text-[#d6cfc2] mt-2">
               Join real-time video classroom
             </p>
           </div>
@@ -67,7 +67,7 @@ const LiveClasses = () => {
           {isTeacherOrAdmin && (
             <Link
               to="/create-live-class"
-              className="btn-primary text-sm font-semibold flex items-center gap-2"
+              className="btn-primary text-sm flex items-center gap-2"
             >
               <FaPlus />
               Create Class
@@ -79,40 +79,40 @@ const LiveClasses = () => {
           {classes.map((item) => (
             <div
               key={item._id}
-              className="glass-card border border-cyan-500/30 rounded-2xl shadow-lg p-6 hover:border-cyan-400/60 transition-colors flex flex-col justify-between"
+              className="skeuo-card p-6 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
             >
               <div>
-                <div className="w-16 h-16 rounded-2xl bg-cyan-950/60 border border-cyan-400/40 text-cyan-400 flex items-center justify-center text-3xl mb-5 shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+                <div className="w-16 h-16 rounded-2xl skeuo-well text-[#f3c46b] flex items-center justify-center text-3xl mb-5">
                   <FaVideo />
                 </div>
 
-                <h2 className="text-xl font-bold mb-3 text-slate-100">
+                <h2 className="text-xl font-bold mb-3 text-[#faf6ee]">
                   {item.title}
                 </h2>
 
-                <p className="mb-2 text-slate-200">
-                  <b className="text-cyan-400">Subject:</b> {item.subject}
+                <p className="mb-2 text-[#e8e1d5]">
+                  <b className="text-[#f3c46b]">Subject:</b> {item.subject}
                 </p>
 
-                <p className="mb-2 text-slate-200">
-                  <b className="text-cyan-400">Teacher:</b> {item.instructorName}
+                <p className="mb-2 text-[#e8e1d5]">
+                  <b className="text-[#f3c46b]">Teacher:</b> {item.instructorName}
                 </p>
 
-                <div className="flex items-center gap-2 text-slate-300 mb-2">
-                  <FaCalendarAlt className="text-cyan-400" />
+                <div className="flex items-center gap-2 text-[#d6cfc2] mb-2">
+                  <FaCalendarAlt className="text-[#f3c46b]" />
                   {item.date}
                 </div>
 
-                <div className="flex items-center gap-2 text-slate-300 mb-5">
-                  <FaClock className="text-cyan-400" />
+                <div className="flex items-center gap-2 text-[#d6cfc2] mb-5">
+                  <FaClock className="text-[#f3c46b]" />
                   {item.time}
                 </div>
               </div>
 
-              <div className="flex gap-3 pt-4 border-t border-white/10">
+              <div className="flex gap-3 pt-4 border-t border-black/70">
                 <Link
                   to={`/join-live-class/${item._id}`}
-                  className="flex-1 text-center bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white py-2.5 rounded-xl font-semibold transition-all shadow-[0_0_15px_rgba(56,189,248,0.3)]"
+                  className="flex-1 text-center btn-primary py-2.5 text-sm"
                 >
                   Join Class
                 </Link>
@@ -120,7 +120,7 @@ const LiveClasses = () => {
                 {isTeacherOrAdmin && (
                   <button
                     onClick={() => handleDeleteClass(item._id)}
-                    className="px-4 bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-rose-400 hover:text-white rounded-xl font-bold transition-all flex items-center justify-center gap-1.5"
+                    className="px-4 skeuo-btn-crimson flex items-center justify-center gap-1.5"
                     title="Delete Live Class"
                   >
                     <FaTrash />

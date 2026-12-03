@@ -54,12 +54,12 @@ const Chatbox = ({
   };
 
   return (
-    <div className="glass-card rounded-2xl shadow-lg p-5">
-      <h2 className="text-2xl font-bold mb-5">
+    <div className="skeuo-card p-5">
+      <h2 className="text-2xl font-bold text-[#f3c46b] mb-5">
         Chat with {receiverName}
       </h2>
 
-      <div className="h-[500px] overflow-y-auto border rounded-lg p-4 bg-black/40">
+      <div className="h-[500px] overflow-y-auto skeuo-well p-4 rounded-xl">
         {messages.map((msg, index) => (
           <div
             key={index}
@@ -70,8 +70,8 @@ const Chatbox = ({
           >
             <div
               className={`px-4 py-3 rounded-2xl max-w-[70%] ${msg.senderId === currentUser._id
-                  ? "bg-primary text-white"
-                  : "bg-white/10 border border-white/20 text-white"
+                  ? "skeuo-btn-emerald text-left font-normal"
+                  : "skeuo-card text-[#f5f0e6]"
                 }`}
             >
               <p className="text-sm font-bold mb-1">
@@ -94,12 +94,12 @@ const Chatbox = ({
           onChange={(e) =>
             setMessage(e.target.value)
           }
-          className="flex-1 border border-white/20 bg-black/60 text-white placeholder-gray-400 p-3 rounded-lg outline-none focus:ring-2 focus:ring-primary"
+          className="input-field flex-1"
         />
 
         <button
           onClick={sendMessage}
-          className="bg-primary text-white px-6 rounded-lg"
+          className="btn-primary px-6"
         >
           Send
         </button>

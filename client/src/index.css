@@ -6,70 +6,228 @@
 
 @layer base {
   body {
-    @apply font-sans antialiased text-slate-100 bg-bgDark;
+    @apply font-sans antialiased text-[#f5f0e6] bg-bgDark;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-semibold text-white;
+    @apply font-serif font-semibold text-[#faf6ee];
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85);
   }
   input, textarea, select {
-    background-color: rgba(6, 15, 30, 0.75);
-    color: #f8fafc;
-    border-color: rgba(56, 189, 248, 0.25);
+    background: linear-gradient(180deg, #0d1015 0%, #161b23 100%);
+    color: #f5f0e6;
+    border: 1px solid #090b0e;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
   }
-  input[type="date"], 
+  input[type="date"],
   input[type="time"],
   input[type="datetime-local"] {
     color-scheme: dark !important;
-    color: #ffffff !important;
-    accent-color: #38bdf8 !important;
+    color: #f5f0e6 !important;
+    accent-color: #c8872a !important;
   }
   input[type="date"]::-webkit-calendar-picker-indicator,
   input[type="time"]::-webkit-calendar-picker-indicator,
   input[type="datetime-local"]::-webkit-calendar-picker-indicator {
     filter: brightness(0) invert(1) !important;
     cursor: pointer !important;
-    opacity: 1 !important;
+    opacity: 0.9 !important;
     width: 20px;
     height: 20px;
   }
-  input[type="date"]::-webkit-calendar-picker-indicator:hover,
-  input[type="time"]::-webkit-calendar-picker-indicator:hover {
-    opacity: 0.8 !important;
-  }
-  input[type="date"]::-webkit-datetime-edit-fields-wrapper,
-  input[type="time"]::-webkit-datetime-edit-fields-wrapper {
-    color: #ffffff !important;
-  }
-  input[type="date"]::-webkit-datetime-edit-text,
-  input[type="date"]::-webkit-datetime-edit-month-field,
-  input[type="date"]::-webkit-datetime-edit-day-field,
-  input[type="date"]::-webkit-datetime-edit-year-field,
-  input[type="time"]::-webkit-datetime-edit-text,
-  input[type="time"]::-webkit-datetime-edit-hour-field,
-  input[type="time"]::-webkit-datetime-edit-minute-field,
-  input[type="time"]::-webkit-datetime-edit-ampm-field {
-    color: #ffffff !important;
-  }
   input::placeholder, textarea::placeholder {
-    color: #94a3b8;
+    color: #8c8579;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-gradient-to-r from-sky-500 to-blue-600 text-white border border-sky-400/40 px-6 py-3 font-semibold tracking-wide uppercase transition-all duration-300 inline-block text-center rounded-xl hover:shadow-[0_0_25px_rgba(56,189,248,0.5)] hover:scale-[1.02];
-  }
-  .btn-secondary {
-    @apply bg-sky-950/40 text-cyan-300 border border-cyan-500/40 px-6 py-3 font-semibold tracking-wide uppercase transition-all duration-300 inline-block text-center rounded-xl hover:bg-cyan-500 hover:text-black hover:shadow-[0_0_20px_rgba(56,189,248,0.5)] hover:scale-[1.02];
-  }
-  .input-field {
-    @apply w-full px-4 py-3 bg-slate-950/60 border border-cyan-500/30 text-slate-100 rounded-xl focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-all duration-300;
-  }
-  .glass-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+  /* Raised tactile brushed-gunmetal skeuomorphic card (also overrides legacy .glass-card) */
+  .glass-card,
+  .skeuo-card {
+    background: linear-gradient(180deg, #2d333d 0%, #1e232b 52%, #171b22 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom-color: rgba(0, 0, 0, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+      0 14px 28px -6px rgba(0, 0, 0, 0.82),
+      0 4px 10px rgba(0, 0, 0, 0.55);
     @apply rounded-2xl;
+  }
+
+  /* Stitched Espresso Leather Card */
+  .skeuo-leather {
+    background: linear-gradient(180deg, #32251d 0%, #221914 55%, #17110d 100%);
+    border: 1px solid rgba(243, 196, 107, 0.25);
+    border-bottom-color: #0b0806;
+    outline: 1px dashed rgba(243, 196, 107, 0.26);
+    outline-offset: -7px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 194, 0.15),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.75),
+      0 16px 32px -8px rgba(0, 0, 0, 0.85);
+    @apply rounded-2xl;
+  }
+
+  /* Recessed dark well for tab rails, image frames, code/text outputs */
+  .skeuo-well {
+    background: linear-gradient(180deg, #0c0f14 0%, #151921 100%);
+    border: 1px solid #090b0f;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.88),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    @apply rounded-xl;
+  }
+
+  /* Recessed track holding physical segmented tabs */
+  .skeuo-tab-rail {
+    background: linear-gradient(180deg, #0d1015 0%, #161b22 100%);
+    border: 1px solid #080a0d;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 3px 7px rgba(0, 0, 0, 0.9),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    @apply p-1.5 rounded-2xl;
+  }
+
+  /* Physical beveled tab button */
+  .skeuo-tab {
+    color: #a9a295;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+    @apply px-4 py-2 text-xs md:text-sm font-semibold rounded-xl whitespace-nowrap transition-all duration-150;
+  }
+  .skeuo-tab:hover {
+    color: #f5f0e6;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .skeuo-tab-active {
+    background: linear-gradient(180deg, #d89b3c 0%, #b5761e 55%, #8f5811 100%);
+    color: #1a1207 !important;
+    text-shadow: 0 1px 0 rgba(255, 232, 185, 0.45);
+    border: 1px solid #e6b45c;
+    border-bottom-color: #5c3707;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 244, 214, 0.55),
+      inset 0 -2px 0 rgba(92, 55, 7, 0.6),
+      0 3px 8px rgba(0, 0, 0, 0.65);
+    @apply font-bold;
+  }
+
+  /* Physical 3D Brushed Brass Primary Button */
+  .btn-primary {
+    background: linear-gradient(180deg, #e0a444 0%, #c07f23 55%, #996012 100%);
+    color: #191106;
+    text-shadow: 0 1px 0 rgba(255, 236, 195, 0.45);
+    border: 1px solid #edc06d;
+    border-bottom: 3px solid #593506;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 222, 0.6),
+      0 6px 14px rgba(0, 0, 0, 0.65);
+    @apply px-6 py-3 font-bold tracking-wide uppercase transition-all duration-150 inline-flex items-center justify-center text-center rounded-xl cursor-pointer select-none;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #ebb255 0%, #cc8929 55%, #a36714 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 228, 0.7),
+      0 8px 18px rgba(0, 0, 0, 0.75);
+  }
+  .btn-primary:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.5),
+      0 2px 5px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Physical 3D Brushed Gunmetal Secondary Button */
+  .btn-secondary {
+    background: linear-gradient(180deg, #3a414d 0%, #272c35 55%, #1d2128 100%);
+    color: #f3c46b;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 3px solid #0c0e12;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 5px 12px rgba(0, 0, 0, 0.65);
+    @apply px-6 py-3 font-semibold tracking-wide uppercase transition-all duration-150 inline-flex items-center justify-center text-center rounded-xl cursor-pointer select-none;
+  }
+  .btn-secondary:hover {
+    background: linear-gradient(180deg, #454d5b 0%, #303641 55%, #232830 100%);
+    color: #ffe09e;
+  }
+  .btn-secondary:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.65),
+      0 2px 4px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Tactile Colored Hardware Push Buttons */
+  .skeuo-btn-cobalt {
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 55%, #1e3a8a 100%);
+    color: #ffffff;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    border: 1px solid #60a5fa;
+    border-bottom: 3px solid #172554;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 5px 12px rgba(0, 0, 0, 0.65);
+    @apply font-bold rounded-xl transition-all duration-150 active:translate-y-[2px];
+  }
+
+  .skeuo-btn-emerald {
+    background: linear-gradient(180deg, #10b981 0%, #059669 55%, #065f46 100%);
+    color: #ffffff;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    border: 1px solid #34d399;
+    border-bottom: 3px solid #022c22;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 5px 12px rgba(0, 0, 0, 0.65);
+    @apply font-bold rounded-xl transition-all duration-150 active:translate-y-[2px];
+  }
+
+  .skeuo-btn-crimson {
+    background: linear-gradient(180deg, #ef4444 0%, #dc2626 55%, #991b1b 100%);
+    color: #ffffff;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    border: 1px solid #f87171;
+    border-bottom: 3px solid #450a0a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 5px 12px rgba(0, 0, 0, 0.65);
+    @apply font-bold rounded-xl transition-all duration-150 active:translate-y-[2px];
+  }
+
+  /* Deeply recessed input well */
+  .input-field {
+    background: linear-gradient(180deg, #0c0f14 0%, #151921 100%);
+    color: #f5f0e6;
+    border: 1px solid #080a0d;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 3px 7px rgba(0, 0, 0, 0.88),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    @apply w-full px-4 py-3 rounded-xl focus:outline-none focus:border-[#c8872a] transition-all duration-200;
+  }
+  .input-field:focus {
+    box-shadow:
+      inset 0 3px 7px rgba(0, 0, 0, 0.9),
+      0 0 0 2px rgba(243, 196, 107, 0.28);
+  }
+
+  /* Etched metallic horizontal groove */
+  .skeuo-divider {
+    height: 2px;
+    border-top: 1px solid rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Embossed Metallic Pill / Plaque */
+  .skeuo-badge {
+    background: linear-gradient(180deg, #323844 0%, #1d222a 100%);
+    border: 1px solid rgba(243, 196, 107, 0.35);
+    border-bottom-color: #090b0e;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 3px 6px rgba(0, 0, 0, 0.65);
+    color: #f3c46b;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+    @apply rounded-full font-bold;
   }
 }

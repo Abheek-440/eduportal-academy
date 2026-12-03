@@ -92,29 +92,29 @@ const AddCourse = () => {
   };
 
   return (
-    <div className="min-h-screen py-10 px-4 animate-fade-in">
+    <div className="min-h-screen py-10 px-4 pt-28 animate-fade-in">
       <ToastContainer position="top-right" autoClose={3000} />
 
       <div className="max-w-4xl mx-auto">
         {/* Back */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-accent hover:text-primary mb-4 font-medium transition-colors duration-300"
+          className="inline-flex items-center gap-2 text-[#f3c46b] hover:text-[#ffe19c] mb-4 font-medium transition-colors duration-300"
         >
           <FaArrowLeft /> Back to Home
         </Link>
 
         {/* Hero */}
-        <div className="bg-primary border border-accent text-white rounded-2xl p-8 mb-6 shadow-glow text-center relative overflow-hidden">
-          <FaBookOpen className="text-4xl mx-auto mb-3" />
+        <div className="skeuo-leather text-[#faf6ee] p-8 mb-6 text-center relative overflow-hidden">
+          <FaBookOpen className="text-4xl text-[#f3c46b] mx-auto mb-3" />
           <h2 className="text-3xl font-bold">Add New Course</h2>
-          <p className="text-sm opacity-90 mt-2">
+          <p className="text-sm text-[#d6cfc2] mt-2">
             Create and publish a new course
           </p>
         </div>
 
         {/* Form */}
-        <div className="glass-card rounded-2xl shadow-xl p-8">
+        <div className="skeuo-card p-8">
           <CourseForm
             formData={formData}
             handleChange={handleChange}
@@ -126,7 +126,7 @@ const AddCourse = () => {
           {/* Preview */}
           {previewImages.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-lg font-semibold mb-3 text-white">
+              <h3 className="text-lg font-semibold mb-3 text-[#faf6ee]">
                 Image Preview
               </h3>
 
@@ -134,7 +134,7 @@ const AddCourse = () => {
                 {previewImages.map((src, index) => (
                   <div
                     key={index}
-                    className="w-full h-32 bg-slate-950/80 rounded-lg border border-cyan-500/30 overflow-hidden flex items-center justify-center p-1 shadow"
+                    className="w-full h-32 skeuo-well overflow-hidden flex items-center justify-center p-1"
                   >
                     <img
                       src={src}
@@ -150,7 +150,7 @@ const AddCourse = () => {
           {/* Loader */}
           {loading && (
             <div className="flex justify-center mt-6">
-              <div className="w-8 h-8 border-4 border-accent border-t-primary rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-4 border-[#f3c46b] border-t-[#996012] rounded-full animate-spin"></div>
             </div>
           )}
         </div>

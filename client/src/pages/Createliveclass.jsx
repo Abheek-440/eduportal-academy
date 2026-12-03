@@ -56,74 +56,74 @@ const Createliveclass = () => {
     <div className="min-h-screen pt-32 pb-16 px-4 flex justify-center items-center">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-xl glass-card p-8 rounded-2xl border border-cyan-500/30 text-white shadow-[0_0_30px_rgba(56,189,248,0.2)] space-y-5"
+        className="w-full max-w-xl skeuo-leather p-8 text-[#f5f0e6] space-y-5"
       >
-        <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-sky-400 mb-6 text-center">
+        <h1 className="text-3xl font-bold text-[#f3c46b] mb-6 text-center">
           Create Live Class (Live+)
         </h1>
 
         <div>
-          <label className="block text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1.5">Class Title</label>
+          <label className="block text-xs font-semibold text-[#f3c46b] uppercase tracking-wider mb-1.5">Class Title</label>
           <input
             type="text"
             name="title"
             placeholder="Enter class title..."
             onChange={handleChange}
             value={form.title}
-            className="w-full bg-slate-950/60 border border-cyan-500/30 text-white placeholder-slate-400 p-3.5 rounded-xl outline-none focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all"
+            className="input-field"
             required
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1.5">Subject</label>
+          <label className="block text-xs font-semibold text-[#f3c46b] uppercase tracking-wider mb-1.5">Subject</label>
           <input
             type="text"
             name="subject"
             placeholder="Enter subject name..."
             onChange={handleChange}
             value={form.subject}
-            className="w-full bg-slate-950/60 border border-cyan-500/30 text-white placeholder-slate-400 p-3.5 rounded-xl outline-none focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all"
+            className="input-field"
             required
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1.5">Instructor Name</label>
+          <label className="block text-xs font-semibold text-[#f3c46b] uppercase tracking-wider mb-1.5">Instructor Name</label>
           <input
             type="text"
             name="instructorName"
             placeholder="Instructor Name"
             onChange={handleChange}
             value={form.instructorName}
-            className="w-full bg-slate-950/60 border border-cyan-500/30 text-white placeholder-slate-400 p-3.5 rounded-xl outline-none focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all"
+            className="input-field"
             required
           />
         </div>
 
         <div className="grid md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1.5">Date</label>
+            <label className="block text-xs font-semibold text-[#f3c46b] uppercase tracking-wider mb-1.5">Date</label>
             <input
               type="date"
               name="date"
               onChange={handleChange}
               value={form.date}
               style={{ colorScheme: "dark" }}
-              className="w-full bg-slate-950/80 border border-cyan-500/30 text-white p-3.5 rounded-xl outline-none focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all cursor-pointer font-medium"
+              className="input-field cursor-pointer font-medium"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1.5">Time</label>
+            <label className="block text-xs font-semibold text-[#f3c46b] uppercase tracking-wider mb-1.5">Time</label>
             <input
               type="time"
               name="time"
               onChange={handleChange}
               value={form.time}
               style={{ colorScheme: "dark" }}
-              className="w-full bg-slate-950/80 border border-cyan-500/30 text-white p-3.5 rounded-xl outline-none focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all cursor-pointer font-medium"
+              className="input-field cursor-pointer font-medium"
               required
             />
           </div>
@@ -131,7 +131,7 @@ const Createliveclass = () => {
         
         <button 
           type="submit"
-          className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold py-3.5 rounded-xl uppercase tracking-wider shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-all mt-4"
+          className="w-full btn-primary py-3.5 mt-4"
         >
           Create Real Meeting
         </button>

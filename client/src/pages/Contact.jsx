@@ -41,22 +41,23 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-cover bg-center flex justify-center pt-32 pb-16 px-4">
-      <div className="w-full max-w-4xl glass-card border border-cyan-500/30 rounded-2xl p-8 text-slate-100 shadow-[0_0_30px_rgba(56,189,248,0.2)]">
-        <h1 className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-sky-400 mb-6">Contact Us</h1>
+      <div className="w-full max-w-4xl skeuo-leather p-8 md:p-10 text-[#f5f0e6]">
+        <h1 className="text-4xl md:text-5xl font-bold text-[#f3c46b] mb-6">Contact Us</h1>
+        <div className="skeuo-divider mb-8"></div>
 
         <div className="grid md:grid-cols-2 gap-10">
-          <div>
-            <h2 className="text-2xl text-cyan-400 mb-4 font-semibold">Get In Touch</h2>
+          <div className="skeuo-card p-6 h-fit">
+            <h2 className="text-2xl text-[#f3c46b] mb-4 font-semibold">Get In Touch</h2>
 
-            <p className="mb-3 flex items-center gap-2 text-slate-200">
+            <p className="mb-3 flex items-center gap-2 text-[#f5f0e6]">
               <span>📧</span> Email: sahilshaw2004002@gmail.com
             </p>
 
-            <p className="mb-3 flex items-center gap-2 text-slate-200">
+            <p className="mb-3 flex items-center gap-2 text-[#f5f0e6]">
               <span>📞</span> Phone: +91 9330123364
             </p>
 
-            <p className="mb-3 flex items-center gap-2 text-slate-200">
+            <p className="mb-3 flex items-center gap-2 text-[#f5f0e6]">
               <span>📍</span> Address: Kolkata, West Bengal, India
             </p>
           </div>
@@ -64,10 +65,10 @@ const Contact = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {status.message && (
               <div
-                className={`p-3 rounded-lg text-sm font-medium ${
+                className={`p-3 rounded-xl text-sm font-medium shadow-inner ${
                   status.type === "success"
-                    ? "bg-green-900/60 text-green-300 border border-green-500"
-                    : "bg-red-900/60 text-red-300 border border-red-500"
+                    ? "bg-emerald-950/70 text-emerald-300 border border-emerald-500/60"
+                    : "bg-red-950/70 text-red-300 border border-red-500/60"
                 }`}
               >
                 {status.message}
@@ -80,7 +81,7 @@ const Contact = () => {
               value={formData.name}
               onChange={handleChange}
               placeholder="Your Name"
-              className="w-full p-3 rounded-xl bg-slate-950/60 border border-cyan-500/30 outline-none text-slate-100 placeholder-slate-400 focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all"
+              className="input-field"
             />
 
             <input
@@ -89,7 +90,7 @@ const Contact = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="Your Email"
-              className="w-full p-3 rounded-xl bg-slate-950/60 border border-cyan-500/30 outline-none text-slate-100 placeholder-slate-400 focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all"
+              className="input-field"
             />
 
             <textarea
@@ -98,13 +99,13 @@ const Contact = () => {
               value={formData.message}
               onChange={handleChange}
               placeholder="Your Message"
-              className="w-full p-3 rounded-xl bg-slate-950/60 border border-cyan-500/30 outline-none text-slate-100 placeholder-slate-400 focus:border-cyan-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.3)] transition-all"
+              className="input-field"
             ></textarea>
 
             <button
               type="submit"
               disabled={loading}
-              className="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold transition px-6 py-3 rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.3)] w-full md:w-auto disabled:opacity-50"
+              className="btn-primary w-full md:w-auto disabled:opacity-50"
             >
               {loading ? "Sending..." : "Send Message"}
             </button>

@@ -199,7 +199,9 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
         </head>
         <body>
           <div class="certificate-card">
-            <div class="top-spacer"></div>
+            <div class="top-spacer" style="padding-top: 8px; padding-left: 70px;">
+              <div style="font-size: 28px; font-weight: 900; letter-spacing: 4px; color: #5c3a0b; text-transform: uppercase;">CERTIFICATE OF COMPLETION</div>
+            </div>
 
             <div>
               <div class="subtitle">THIS IS PROUDLY PRESENTED TO</div>
@@ -243,27 +245,27 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 overflow-y-auto animate-fade-in">
       
-      {/* Main Modal Container */}
-      <div className="relative w-full max-w-4xl bg-slate-900 border border-amber-500/40 rounded-3xl shadow-[0_0_60px_rgba(245,158,11,0.3)] overflow-hidden text-slate-900 my-4">
+      {/* Main Skeuomorphic Modal Frame */}
+      <div className="relative w-full max-w-4xl skeuo-card rounded-3xl overflow-hidden text-[#1f1a14] my-4">
         
         {/* Modal Top Control Bar */}
-        <div className="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-amber-950/90 via-slate-900 to-slate-950 border-b border-amber-500/30 text-white">
+        <div className="flex justify-between items-center px-6 py-4 skeuo-leather rounded-none border-x-0 border-t-0 text-[#faf6ee]">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-amber-500/20 text-amber-400 rounded-2xl border border-amber-500/40">
+            <div className="p-2.5 skeuo-well text-[#f3c46b] rounded-2xl">
               <FaAward className="text-2xl" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-white">
+                <h2 className="text-lg font-bold text-[#faf6ee]">
                   Official Course Certificate
                 </h2>
-                <span className="bg-emerald-950 text-emerald-400 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border border-emerald-500/40 flex items-center gap-1">
+                <span className="skeuo-badge text-[10px] uppercase px-2.5 py-0.5 flex items-center gap-1 text-emerald-300 border-emerald-500/40">
                   <FaShieldAlt /> Digitally Verified
                 </span>
               </div>
-              <p className="text-xs text-amber-300/80">
+              <p className="text-xs text-[#d6cfc2]">
                 Issued by EduPortal Academy & Verified by Instructor
               </p>
             </div>
@@ -272,13 +274,13 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-extrabold rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all hover:scale-[1.02]"
+              className="btn-primary px-5 py-2.5 text-xs flex items-center gap-2"
             >
               <FaPrint /> Print / Save Certificate PDF
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-all"
+              className="btn-secondary p-2.5 rounded-xl"
               title="Close Modal"
             >
               <FaTimes className="text-lg" />
@@ -287,11 +289,11 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
         </div>
 
         {/* Modal Body Card View */}
-        <div className="p-3 sm:p-6 bg-slate-950 flex justify-center items-center">
+        <div className="p-3 sm:p-6 skeuo-well rounded-none border-x-0 flex justify-center items-center">
           
           {/* THE CERTIFICATE CARD */}
           <div
-            className="certificate-card relative w-full aspect-[4/3] max-w-[900px] rounded-2xl overflow-hidden shadow-2xl p-6 sm:p-12 flex flex-col justify-between text-slate-900 bg-white"
+            className="certificate-card relative w-full aspect-[4/3] max-w-[900px] rounded-xl overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.85)] p-6 sm:p-12 flex flex-col justify-between text-[#1e160d] bg-[#f7f0df]"
             style={{
               backgroundImage: "url('/certificate-bg.png')",
               backgroundSize: "100% 100%",
@@ -300,8 +302,12 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
             }}
           >
 
-            {/* TOP AREA: Spacing for pre-printed "CERTIFICATE OF COMPLETION" title on background */}
-            <div className="h-14 sm:h-20"></div>
+            {/* TOP AREA: Embossed Title beside Wax Seal */}
+            <div className="pt-2 sm:pt-4 text-center pl-12 sm:pl-20">
+              <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-[0.2em] text-[#5c3a0b] font-serif [text-shadow:0_1px_0_rgba(255,255,255,0.75)]">
+                CERTIFICATE OF COMPLETION
+              </h2>
+            </div>
 
             {/* MIDDLE AREA: Student Name & Course Details */}
             <div className="text-center px-4 sm:px-12 my-auto space-y-2 sm:space-y-3">
@@ -381,7 +387,7 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-slate-950 border-t border-white/10 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-[#1a1e24] border-t border-black/80 text-[#faf6ee]">
           <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
             <FaCheckCircle /> Dynamically Generated & Authenticated Certificate
           </div>
@@ -389,13 +395,13 @@ const CertificateModal = ({ certificate, studentName, onClose }) => {
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-extrabold rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all hover:scale-[1.02]"
+              className="btn-primary px-6 py-2.5 text-xs flex items-center gap-2"
             >
               <FaPrint /> Print / Save Certificate PDF
             </button>
             <button
               onClick={onClose}
-              className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-xs transition-colors border border-white/10"
+              className="btn-secondary px-5 py-2.5 text-xs"
             >
               Close Window
             </button>

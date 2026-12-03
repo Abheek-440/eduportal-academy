@@ -8,9 +8,9 @@ const CourseForm = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="glass-card p-8 rounded-2xl shadow-card space-y-4"
+      className="skeuo-card p-8 space-y-4"
     >
-      <h2 className="text-2xl font-bold text-primary text-center">
+      <h2 className="text-2xl font-bold text-[#f3c46b] text-center">
         {btnText}
       </h2>
 
@@ -47,10 +47,10 @@ const CourseForm = ({
         type="file"
         multiple
         onChange={handelFile}
-        className="input-field file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-accent file:text-accent file:bg-transparent file:cursor-pointer hover:file:bg-accent hover:file:text-bgDark file:transition-all"
+        className="input-field file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border file:border-[#e6b45c] file:text-[#191106] file:font-bold file:bg-gradient-to-b file:from-[#e0a444] file:to-[#996012] file:cursor-pointer file:shadow-md"
       />
 
-      <button className="btn-primary w-full py-3 rounded-lg">
+      <button className="btn-primary w-full py-3 rounded-xl">
         {btnText}
       </button>
     </form>

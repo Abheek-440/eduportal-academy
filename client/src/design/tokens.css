@@ -1,16 +1,17 @@
 :root {
-  /* Color palette matching background_faded.png */
-  --color-primary: #0284c7; /* Electric Cyan Blue */
-  --color-primary-hover: #0369a1;
-  --color-accent: #38bdf8; /* Bright Cyan Glow */
-  --color-accent-amber: #fbbf24; /* Warm Ambient Glow */
-  --color-accent-purple: #c084fc; /* Cosmic Violet Glow */
-  --color-bg: #060913; /* Deep Cosmic Midnight */
-  
-  --color-bg-overlay: rgba(6, 9, 19, 0.55); /* Translucent dark cyan overlay */
-  --color-text: #f8fafc; /* Pure Crisp White */
-  --color-text-muted: #cbd5e1; /* Light Slate Silver */
-  --color-text-dim: #94a3b8; /* Muted Slate */
+  /* Skeuomorphic Warm Brass, Brushed Gunmetal & Espresso Leather Palette */
+  --color-primary: #c8872a; /* Antique Brushed Brass */
+  --color-primary-hover: #a86c1b;
+  --color-accent: #f3c46b; /* Warm Gold Specular */
+  --color-accent-amber: #fbbf24;
+  --color-accent-steel: #94a3b8;
+  --color-cobalt: #2563eb; /* Anodized Cobalt Blue */
+  --color-bg: #14110e; /* Deep Walnut / Espresso Desk */
+
+  --color-bg-overlay: rgba(14, 11, 9, 0.42);
+  --color-text: #f5f0e6; /* Warm Ivory Cream */
+  --color-text-muted: #d6cfc2; /* Parchment Silver */
+  --color-text-dim: #9b9386; /* Muted Pewter */
 
   /* Spacing */
   --space-xs: 0.4rem;
@@ -19,14 +20,28 @@
   --space-lg: 2.4rem;
   --space-xl: 3.2rem;
 
-  /* Font */
+  /* Typography */
   --font-head: 'Playfair Display', serif;
   --font-body: 'Outfit', sans-serif;
   --font-size-base: 1rem;
 
-  /* Glassmorphism tuned to Cyan/Midnight backdrop */
-  --glass-bg: rgba(10, 20, 40, 0.65);
-  --glass-border: rgba(56, 189, 248, 0.25);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(6, 182, 212, 0.15);
-}
+  /* Skeuomorphic Surface & Bevel Tokens */
+  --skeuo-surface: linear-gradient(180deg, #2d333d 0%, #1e232b 52%, #171b22 100%);
+  --skeuo-surface-leather: linear-gradient(180deg, #2e231c 0%, #201813 55%, #16100d 100%);
+  --skeuo-well-bg: linear-gradient(180deg, #0d1015 0%, #151921 100%);
+  --skeuo-border: rgba(255, 255, 255, 0.14);
+  --skeuo-border-brass: rgba(243, 196, 107, 0.35);
+  --skeuo-bevel-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.65),
+    0 14px 28px -6px rgba(0, 0, 0, 0.82),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+  --skeuo-inset-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.88),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
 
+  /* Legacy glass variable aliases mapped to skeuomorphic values */
+  --glass-bg: var(--skeuo-surface);
+  --glass-border: var(--skeuo-border);
+  --glass-shadow: var(--skeuo-bevel-shadow);
+}

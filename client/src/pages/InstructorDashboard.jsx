@@ -135,9 +135,9 @@ const InstructorDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-28 flex flex-col items-center justify-center">
-        <div className="w-14 h-14 border-4 border-purple-400 border-t-transparent rounded-full animate-spin"></div>
-        <p className="mt-4 text-purple-300 font-medium tracking-wide">Loading Teacher Dashboard...</p>
+      <div className="min-h-screen skeuo-bg-dashboard pt-28 flex flex-col items-center justify-center">
+        <div className="w-14 h-14 border-4 border-[#f3c46b] border-t-transparent rounded-full animate-spin"></div>
+        <p className="mt-4 text-[#f3c46b] font-medium tracking-wide">Loading Teacher Dashboard...</p>
       </div>
     );
   }
@@ -169,18 +169,19 @@ const InstructorDashboard = () => {
   );
 
   return (
-    <div className="min-h-screen py-10 px-4 md:px-8 pt-28 text-white max-w-7xl mx-auto">
+    <div className="min-h-screen skeuo-bg-dashboard py-10 px-4 md:px-8 pt-28 text-[#f5f0e6]">
+      <div className="max-w-7xl mx-auto">
 
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-gradient-to-r from-purple-950/80 via-slate-900/90 to-indigo-950/80 border border-purple-500/30 p-6 rounded-3xl shadow-[0_0_30px_rgba(168,85,247,0.15)] backdrop-blur-xl">
+      {/* Header Console */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 skeuo-leather p-6 rounded-3xl">
         <div>
-          <div className="flex items-center gap-2 text-purple-400 font-bold uppercase tracking-wider text-xs mb-1">
+          <div className="flex items-center gap-2 text-[#f3c46b] font-bold uppercase tracking-wider text-xs mb-1">
             <FaChalkboardTeacher /> TEACHER DASHBOARD
           </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-100 to-indigo-300">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-[#faf6ee]">
             Welcome back, {user.name || "Teacher"}!
           </h1>
-          <p className="text-slate-300 text-sm mt-1">
+          <p className="text-[#d6cfc2] text-sm mt-1">
             Manage your offered courses, live interactive classes, and track student attendance & enrollment.
           </p>
         </div>
@@ -188,20 +189,20 @@ const InstructorDashboard = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchTeacherData}
-            className="p-3 bg-purple-950/60 border border-purple-500/40 text-purple-300 hover:text-white rounded-2xl hover:bg-purple-500/20 transition-all shadow-md"
+            className="btn-secondary p-3 rounded-2xl"
             title="Refresh Data"
           >
             <FaSync />
           </button>
           <Link
             to="/add-course"
-            className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white py-2.5 px-4 text-sm flex items-center gap-2 rounded-2xl font-bold shadow-[0_0_15px_rgba(168,85,247,0.3)] transition-all"
+            className="btn-primary py-2.5 px-4 text-sm flex items-center gap-2 rounded-2xl"
           >
             <FaPlus /> Create Course
           </Link>
           <Link
             to="/create-live-class"
-            className="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white py-2.5 px-4 text-sm flex items-center gap-2 rounded-2xl font-bold shadow-md transition-all"
+            className="skeuo-btn-cobalt py-2.5 px-4 text-sm flex items-center gap-2 rounded-2xl"
           >
             <FaVideo /> Live Class+
           </Link>
@@ -209,34 +210,33 @@ const InstructorDashboard = () => {
       </div>
 
       {error && (
-        <div className="mb-6 p-4 bg-red-900/40 border border-red-500/50 rounded-2xl text-red-200 text-sm">
+        <div className="mb-6 p-4 bg-red-950/70 border border-red-500/50 rounded-2xl text-red-200 text-sm shadow-inner">
           {error}
         </div>
       )}
 
-      {/* 3 Main Teacher Metric Cards Requested by User */}
+      {/* 3 Main Teacher Metric Plaques */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
         {/* Card 1: My Courses */}
         <div
           onClick={() => setActiveTab("mycourses")}
-          className={`cursor-pointer glass-card p-6 rounded-3xl border transition-all duration-300 group hover:scale-[1.02] ${activeTab === "mycourses"
-              ? "border-purple-400 bg-purple-950/40 shadow-[0_0_25px_rgba(168,85,247,0.25)]"
-              : "border-purple-500/20 hover:border-purple-400/50"
-            }`}
+          className={`cursor-pointer skeuo-card p-6 rounded-3xl transition-all duration-200 group hover:-translate-y-0.5 ${
+            activeTab === "mycourses" ? "border-[#e6b45c] ring-2 ring-[#f3c46b]/30" : ""
+          }`}
         >
           <div className="flex justify-between items-start mb-4">
             <div>
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block mb-1">
+              <span className="text-[#a9a295] text-xs font-semibold uppercase tracking-wider block mb-1">
                 My Offered Courses
               </span>
-              <h3 className="text-3xl font-black text-white">{myCourses.length}</h3>
+              <h3 className="text-3xl font-black text-[#faf6ee]">{myCourses.length}</h3>
             </div>
-            <div className="p-3.5 bg-purple-500/20 text-purple-400 rounded-2xl group-hover:scale-110 transition-transform">
+            <div className="p-3.5 skeuo-well text-[#f3c46b] rounded-2xl group-hover:scale-105 transition-transform">
               <FaBookOpen className="text-2xl" />
             </div>
           </div>
-          <p className="text-xs text-purple-300 font-medium">
+          <p className="text-xs text-[#d6cfc2] font-medium">
             Courses currently published & managed by you
           </p>
         </div>
@@ -244,23 +244,22 @@ const InstructorDashboard = () => {
         {/* Card 2: Classes */}
         <div
           onClick={() => setActiveTab("classes")}
-          className={`cursor-pointer glass-card p-6 rounded-3xl border transition-all duration-300 group hover:scale-[1.02] ${activeTab === "classes"
-              ? "border-rose-400 bg-rose-950/40 shadow-[0_0_25px_rgba(244,63,94,0.25)]"
-              : "border-rose-500/20 hover:border-rose-400/50"
-            }`}
+          className={`cursor-pointer skeuo-card p-6 rounded-3xl transition-all duration-200 group hover:-translate-y-0.5 ${
+            activeTab === "classes" ? "border-[#e6b45c] ring-2 ring-[#f3c46b]/30" : ""
+          }`}
         >
           <div className="flex justify-between items-start mb-4">
             <div>
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block mb-1">
+              <span className="text-[#a9a295] text-xs font-semibold uppercase tracking-wider block mb-1">
                 My Live Classes
               </span>
-              <h3 className="text-3xl font-black text-white">{classes.length}</h3>
+              <h3 className="text-3xl font-black text-[#faf6ee]">{classes.length}</h3>
             </div>
-            <div className="p-3.5 bg-rose-500/20 text-rose-400 rounded-2xl group-hover:scale-110 transition-transform">
+            <div className="p-3.5 skeuo-well text-rose-400 rounded-2xl group-hover:scale-105 transition-transform">
               <FaVideo className="text-2xl" />
             </div>
           </div>
-          <p className="text-xs text-rose-300 font-medium">
+          <p className="text-xs text-[#d6cfc2] font-medium">
             Scheduled interactive video sessions
           </p>
         </div>
@@ -268,23 +267,22 @@ const InstructorDashboard = () => {
         {/* Card 3: Total Attending Students */}
         <div
           onClick={() => setActiveTab("students")}
-          className={`cursor-pointer glass-card p-6 rounded-3xl border transition-all duration-300 group hover:scale-[1.02] ${activeTab === "students"
-              ? "border-cyan-400 bg-cyan-950/40 shadow-[0_0_25px_rgba(56,189,248,0.25)]"
-              : "border-cyan-500/20 hover:border-cyan-400/50"
-            }`}
+          className={`cursor-pointer skeuo-card p-6 rounded-3xl transition-all duration-200 group hover:-translate-y-0.5 ${
+            activeTab === "students" ? "border-[#e6b45c] ring-2 ring-[#f3c46b]/30" : ""
+          }`}
         >
           <div className="flex justify-between items-start mb-4">
             <div>
-              <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block mb-1">
+              <span className="text-[#a9a295] text-xs font-semibold uppercase tracking-wider block mb-1">
                 Attending Students
               </span>
-              <h3 className="text-3xl font-black text-white">{totalStudents}</h3>
+              <h3 className="text-3xl font-black text-[#faf6ee]">{totalStudents}</h3>
             </div>
-            <div className="p-3.5 bg-cyan-500/20 text-cyan-400 rounded-2xl group-hover:scale-110 transition-transform">
+            <div className="p-3.5 skeuo-well text-sky-400 rounded-2xl group-hover:scale-105 transition-transform">
               <FaUserGraduate className="text-2xl" />
             </div>
           </div>
-          <p className="text-xs text-cyan-300 font-medium">
+          <p className="text-xs text-[#d6cfc2] font-medium">
             Total unique students attending your courses ({studentsList.length} total enrollments)
           </p>
         </div>
@@ -294,44 +292,35 @@ const InstructorDashboard = () => {
       {/* Tabs and Search Bar */}
       <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-6">
 
-        <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto p-1.5 bg-slate-900/80 border border-white/10 rounded-2xl">
+        <div className="skeuo-tab-rail flex items-center gap-1.5 overflow-x-auto w-full md:w-auto">
           <button
             onClick={() => setActiveTab("mycourses")}
-            className={`px-5 py-2.5 text-xs md:text-sm font-semibold rounded-xl whitespace-nowrap transition-all ${activeTab === "mycourses"
-                ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md"
-                : "text-slate-400 hover:text-white hover:bg-white/5"
-              }`}
+            className={`skeuo-tab ${activeTab === "mycourses" ? "skeuo-tab-active" : ""}`}
           >
             My Courses ({myCourses.length})
           </button>
           <button
             onClick={() => setActiveTab("classes")}
-            className={`px-5 py-2.5 text-xs md:text-sm font-semibold rounded-xl whitespace-nowrap transition-all ${activeTab === "classes"
-                ? "bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-md"
-                : "text-slate-400 hover:text-white hover:bg-white/5"
-              }`}
+            className={`skeuo-tab ${activeTab === "classes" ? "skeuo-tab-active" : ""}`}
           >
             Classes ({classes.length})
           </button>
           <button
             onClick={() => setActiveTab("students")}
-            className={`px-5 py-2.5 text-xs md:text-sm font-semibold rounded-xl whitespace-nowrap transition-all ${activeTab === "students"
-                ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md"
-                : "text-slate-400 hover:text-white hover:bg-white/5"
-              }`}
+            className={`skeuo-tab ${activeTab === "students" ? "skeuo-tab-active" : ""}`}
           >
             Attending Students ({studentsList.length})
           </button>
         </div>
 
         <div className="relative w-full md:w-72">
-          <FaSearch className="absolute left-3.5 top-3.5 text-slate-400 text-sm" />
+          <FaSearch className="absolute left-3.5 top-3.5 text-[#a9a295] text-sm" />
           <input
             type="text"
             placeholder="Search dashboard..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-purple-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-purple-400 transition-colors"
+            className="input-field pl-10 pr-4 py-2.5 text-sm rounded-2xl"
           />
         </div>
       </div>
@@ -340,29 +329,29 @@ const InstructorDashboard = () => {
 
       {/* TAB 1: MY COURSES */}
       {activeTab === "mycourses" && (
-        <div className="glass-card p-6 rounded-3xl border border-purple-500/30">
+        <div className="skeuo-card p-6 rounded-3xl">
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FaBookOpen className="text-purple-400" /> My Offered Courses
+              <h3 className="text-xl font-bold text-[#faf6ee] flex items-center gap-2">
+                <FaBookOpen className="text-[#f3c46b]" /> My Offered Courses
               </h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <p className="text-xs text-[#d6cfc2] mt-1">
                 Courses created and published by you on the e-learning portal.
               </p>
             </div>
             <Link
               to="/add-course"
-              className="bg-purple-600 hover:bg-purple-500 text-white py-2 px-4 text-xs font-bold flex items-center gap-2 rounded-xl"
+              className="btn-primary py-2 px-4 text-xs flex items-center gap-2 rounded-xl"
             >
               <FaPlus /> Add New Course
             </Link>
           </div>
 
           {filteredCourses.length === 0 ? (
-            <div className="text-center py-12 border border-dashed border-white/10 rounded-2xl">
-              <FaBookOpen className="text-4xl text-purple-400/50 mx-auto mb-3" />
-              <p className="text-slate-300 font-semibold mb-2">No courses offered yet</p>
-              <p className="text-xs text-slate-400 mb-4">Click below to create your first course!</p>
+            <div className="text-center py-12 skeuo-well border border-dashed border-[#c8872a]/40 rounded-2xl">
+              <FaBookOpen className="text-4xl text-[#f3c46b]/50 mx-auto mb-3" />
+              <p className="text-[#d6cfc2] font-semibold mb-2">No courses offered yet</p>
+              <p className="text-xs text-[#a9a295] mb-4">Click below to create your first course!</p>
               <Link
                 to="/add-course"
                 className="btn-primary py-2 px-5 text-xs inline-flex items-center gap-2"
@@ -375,11 +364,11 @@ const InstructorDashboard = () => {
               {filteredCourses.map((course) => (
                 <div
                   key={course._id}
-                  className="bg-slate-900/90 border border-purple-500/20 hover:border-purple-400/60 rounded-2xl p-4 flex flex-col justify-between transition-all group"
+                  className="skeuo-card p-4 flex flex-col justify-between transition-all group hover:-translate-y-0.5"
                 >
                   <div>
                     {course.images?.[0] && (
-                      <div className="w-full h-44 bg-slate-950/80 rounded-xl mb-3 overflow-hidden flex items-center justify-center border border-purple-500/20">
+                      <div className="w-full h-44 skeuo-well rounded-xl mb-3 overflow-hidden flex items-center justify-center p-1">
                         <img
                           src={getImageUrl(course.images[0])}
                           alt={course.title}
@@ -389,47 +378,47 @@ const InstructorDashboard = () => {
                       </div>
                     )}
                     <div className="flex justify-between items-start mb-2">
-                      <span className="text-xs bg-purple-950 text-purple-300 px-3 py-1 rounded-full font-semibold border border-purple-500/30">
+                      <span className="text-xs skeuo-badge px-3 py-1">
                         {course.category}
                       </span>
-                      <span className="text-sm font-black text-purple-400">₹{course.price}</span>
+                      <span className="text-sm font-black text-[#f3c46b]">₹{course.price}</span>
                     </div>
 
-                    <h4 className="font-bold text-lg text-white mb-1 group-hover:text-purple-300 transition-colors">
+                    <h4 className="font-bold text-lg text-[#faf6ee] mb-1 group-hover:text-[#f3c46b] transition-colors">
                       {course.title}
                     </h4>
-                    <p className="text-xs text-slate-400 line-clamp-2 mb-4">{course.description}</p>
+                    <p className="text-xs text-[#a9a295] line-clamp-2 mb-4">{course.description}</p>
 
                     {/* Stats for this specific course */}
-                    <div className="flex items-center justify-between bg-slate-800/80 p-2.5 rounded-xl text-xs mb-4">
-                      <span className="text-slate-300 flex items-center gap-1 font-medium">
-                        <FaUserGraduate className="text-cyan-400" /> Attending:
-                        <strong className="text-white ml-1">{course.enrolledCount || 0}</strong>
+                    <div className="flex items-center justify-between skeuo-well p-2.5 rounded-xl text-xs mb-4">
+                      <span className="text-[#d6cfc2] flex items-center gap-1 font-medium">
+                        <FaUserGraduate className="text-sky-400" /> Attending:
+                        <strong className="text-[#faf6ee] ml-1">{course.enrolledCount || 0}</strong>
                       </span>
-                      <span className="text-slate-300 flex items-center gap-1 font-medium">
+                      <span className="text-[#d6cfc2] flex items-center gap-1 font-medium">
                         <FaCheckCircle className="text-emerald-400" /> Completed:
-                        <strong className="text-white ml-1">{course.completedCount || 0}</strong>
+                        <strong className="text-[#faf6ee] ml-1">{course.completedCount || 0}</strong>
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex gap-2 pt-3 border-t border-white/10">
+                  <div className="flex gap-2 pt-3 border-t border-black/70">
                     <button
                       onClick={() => navigate(`/course/${course._id}`)}
-                      className="flex-1 bg-purple-950/60 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-400/40 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1"
+                      className="flex-1 btn-secondary py-2 rounded-xl text-xs flex items-center justify-center gap-1"
                     >
                       <FaExternalLinkAlt /> View
                     </button>
                     <button
                       onClick={() => navigate(`/edit-course/${course._id}`)}
-                      className="p-2.5 bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white rounded-xl transition-colors"
+                      className="skeuo-btn-cobalt p-2.5 rounded-xl"
                       title="Edit Course"
                     >
                       <FaEdit />
                     </button>
                     <button
                       onClick={() => handleDeleteCourse(course._id)}
-                      className="p-2.5 bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white rounded-xl transition-colors"
+                      className="skeuo-btn-crimson p-2.5 rounded-xl"
                       title="Delete Course"
                     >
                       <FaTrash />
@@ -444,32 +433,32 @@ const InstructorDashboard = () => {
 
       {/* TAB 2: CLASSES (LIVE CLASSES) */}
       {activeTab === "classes" && (
-        <div className="glass-card p-6 rounded-3xl border border-rose-500/30">
+        <div className="skeuo-card p-6 rounded-3xl">
           <div className="flex justify-between items-center mb-6">
             <div>
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
+              <h3 className="text-xl font-bold text-[#faf6ee] flex items-center gap-2">
                 <FaVideo className="text-rose-400" /> Teacher Classes & Video Sessions
               </h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <p className="text-xs text-[#d6cfc2] mt-1">
                 Live interactive classes created or offered by you for your students.
               </p>
             </div>
             <Link
               to="/create-live-class"
-              className="bg-rose-600 hover:bg-rose-500 text-white py-2 px-4 text-xs font-bold flex items-center gap-2 rounded-xl shadow-md"
+              className="btn-primary py-2 px-4 text-xs flex items-center gap-2 rounded-xl"
             >
               <FaPlus /> Schedule Live Class
             </Link>
           </div>
 
           {classes.length === 0 ? (
-            <div className="text-center py-12 border border-dashed border-white/10 rounded-2xl">
+            <div className="text-center py-12 skeuo-well border border-dashed border-[#c8872a]/40 rounded-2xl">
               <FaVideo className="text-4xl text-rose-400/50 mx-auto mb-3" />
-              <p className="text-slate-300 font-semibold mb-2">No live classes scheduled</p>
-              <p className="text-xs text-slate-400 mb-4">Start a live classroom session with your students now!</p>
+              <p className="text-[#d6cfc2] font-semibold mb-2">No live classes scheduled</p>
+              <p className="text-xs text-[#a9a295] mb-4">Start a live classroom session with your students now!</p>
               <Link
                 to="/create-live-class"
-                className="bg-rose-600 hover:bg-rose-500 text-white py-2 px-5 text-xs rounded-xl font-bold inline-flex items-center gap-2"
+                className="btn-primary py-2 px-5 text-xs rounded-xl inline-flex items-center gap-2"
               >
                 <FaVideo /> Create Live Room
               </Link>
@@ -479,32 +468,32 @@ const InstructorDashboard = () => {
               {classes.map((item) => (
                 <div
                   key={item._id}
-                  className="bg-slate-900/90 border border-rose-500/30 hover:border-rose-400/60 rounded-2xl p-5 flex flex-col justify-between transition-all"
+                  className="skeuo-card p-5 flex flex-col justify-between transition-all"
                 >
                   <div>
                     <div className="flex justify-between items-start mb-3">
-                      <span className="text-xs bg-rose-950 text-rose-300 px-3 py-1 rounded-full font-bold border border-rose-500/40">
+                      <span className="text-xs skeuo-badge px-3 py-1">
                         {item.subject}
                       </span>
-                      <span className="text-xs text-slate-400 font-medium">
+                      <span className="text-xs text-[#a9a295] font-medium">
                         📅 {item.date} • ⏰ {item.time}
                       </span>
                     </div>
 
-                    <h4 className="font-bold text-lg text-white mb-2">{item.title}</h4>
-                    <p className="text-xs text-slate-300 mb-4">👨‍🏫 Instructor: {item.instructorName}</p>
+                    <h4 className="font-bold text-lg text-[#faf6ee] mb-2">{item.title}</h4>
+                    <p className="text-xs text-[#d6cfc2] mb-4">👨‍🏫 Instructor: {item.instructorName}</p>
                   </div>
 
-                  <div className="flex gap-3 pt-3 border-t border-white/10">
+                  <div className="flex gap-3 pt-3 border-t border-black/70">
                     <Link
                       to={`/join-live-class/${item._id}`}
-                      className="flex-1 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold py-2.5 rounded-xl text-center text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                      className="flex-1 btn-primary py-2.5 rounded-xl text-center text-sm flex items-center justify-center gap-2"
                     >
                       <FaVideo /> Start / Join Live Class
                     </Link>
                     <button
                       onClick={() => handleDeleteLiveClass(item._id)}
-                      className="px-3.5 bg-rose-600/20 hover:bg-rose-600 text-rose-400 hover:text-white rounded-xl transition-all border border-rose-500/40 text-sm"
+                      className="skeuo-btn-crimson px-3.5 rounded-xl text-sm"
                       title="Delete Live Class"
                     >
                       <FaTrash />
@@ -519,13 +508,13 @@ const InstructorDashboard = () => {
 
       {/* TAB 3: ATTENDING STUDENTS */}
       {activeTab === "students" && (
-        <div className="glass-card p-6 rounded-3xl border border-cyan-500/30">
+        <div className="skeuo-card p-6 rounded-3xl">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FaUserGraduate className="text-cyan-400" /> Attending Students Roster ({filteredStudents.length})
+              <h3 className="text-xl font-bold text-[#faf6ee] flex items-center gap-2">
+                <FaUserGraduate className="text-sky-400" /> Attending Students Roster ({filteredStudents.length})
               </h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <p className="text-xs text-[#d6cfc2] mt-1">
                 Students attending your offered courses and their progress status.
               </p>
             </div>
@@ -533,11 +522,11 @@ const InstructorDashboard = () => {
             {/* Course Filter Dropdown */}
             {myCourses.length > 0 && (
               <div className="flex items-center gap-2 text-xs">
-                <FaFilter className="text-cyan-400" />
+                <FaFilter className="text-[#f3c46b]" />
                 <select
                   value={selectedCourseFilter}
                   onChange={(e) => setSelectedCourseFilter(e.target.value)}
-                  className="bg-slate-900 border border-cyan-500/40 text-cyan-200 px-3 py-2 rounded-xl focus:outline-none"
+                  className="input-field py-2 px-3 text-xs rounded-xl"
                 >
                   <option value="all">All My Courses</option>
                   {myCourses.map((c) => (
@@ -551,12 +540,12 @@ const InstructorDashboard = () => {
           </div>
 
           {filteredStudents.length === 0 ? (
-            <p className="text-slate-400 text-center py-12">No attending students found for the selected course.</p>
+            <p className="text-[#a9a295] text-center py-12">No attending students found for the selected course.</p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto skeuo-well p-2 rounded-2xl">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 text-cyan-300 text-xs uppercase tracking-wider">
+                  <tr className="border-b border-black/70 text-[#f3c46b] text-xs uppercase tracking-wider">
                     <th className="py-3.5 px-4">Student Name</th>
                     <th className="py-3.5 px-4">Email</th>
                     <th className="py-3.5 px-4">Course Enrolled</th>
@@ -565,19 +554,19 @@ const InstructorDashboard = () => {
                     <th className="py-3.5 px-4 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-sm">
+                <tbody className="divide-y divide-black/60 text-sm">
                   {filteredStudents.map((item, idx) => (
                     <tr key={item._id || idx} className="hover:bg-white/5 transition-colors">
-                      <td className="py-3.5 px-4 font-semibold text-white flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-cyan-600/30 border border-cyan-400/40 flex items-center justify-center text-xs font-bold text-cyan-300">
+                      <td className="py-3.5 px-4 font-semibold text-[#faf6ee] flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-full skeuo-card flex items-center justify-center text-xs font-bold text-[#f3c46b]">
                           {item.student?.name?.charAt(0).toUpperCase() || "S"}
                         </div>
                         {item.student?.name || "Student"}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-300">{item.student?.email || "N/A"}</td>
+                      <td className="py-3.5 px-4 text-[#d6cfc2]">{item.student?.email || "N/A"}</td>
                       <td className="py-3.5 px-4">
-                        <span className="font-medium text-white">{item.course?.title || "Course"}</span>
-                        <span className="block text-xs text-cyan-400">{item.course?.category}</span>
+                        <span className="font-medium text-[#faf6ee]">{item.course?.title || "Course"}</span>
+                        <span className="block text-xs text-[#f3c46b]">{item.course?.category}</span>
                       </td>
                       <td className="py-3.5 px-4">
                         {item.completed ? (
@@ -593,28 +582,27 @@ const InstructorDashboard = () => {
                       <td className="py-3.5 px-4">
                         {item.certificateApproved ? (
                           <div className="space-y-1">
-                            <span className="text-amber-300 bg-amber-950/70 border border-amber-500/40 text-[11px] px-2.5 py-1 rounded-full font-bold flex items-center gap-1 w-fit">
+                            <span className="skeuo-badge text-[11px] px-2.5 py-1 flex items-center gap-1 w-fit">
                               <FaAward /> Digitally Signed
                             </span>
-                            <span className="block text-[10px] text-slate-400 font-mono">
+                            <span className="block text-[10px] text-[#a9a295] font-mono">
                               ID: {item.certificateId}
                             </span>
                           </div>
                         ) : item.completed ? (
-                          <span className="text-amber-400 bg-slate-900 border border-amber-500/30 text-xs px-2.5 py-1 rounded-full font-semibold flex items-center gap-1 w-fit">
+                          <span className="text-amber-300 skeuo-well text-xs px-2.5 py-1 rounded-full font-semibold flex items-center gap-1 w-fit">
                             <FaShieldAlt /> Awaiting Teacher Signature
                           </span>
                         ) : (
-                          <span className="text-slate-500 text-xs">Complete Course First</span>
+                          <span className="text-[#8c8579] text-xs">Complete Course First</span>
                         )}
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          {/* Teacher Digital Signature Action */}
                           {item.certificateApproved ? (
                             <button
                               onClick={() => handleRevokeCertificate(item._id)}
-                              className="bg-amber-950/60 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 font-semibold text-xs px-3 py-1.5 rounded-xl transition-all"
+                              className="btn-secondary text-xs px-3 py-1.5 rounded-xl"
                               title="Revoke Signature"
                             >
                               Revoke Signature
@@ -622,7 +610,7 @@ const InstructorDashboard = () => {
                           ) : (
                             <button
                               onClick={() => handleOpenSignModal(item)}
-                              className="bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-xl shadow-md transition-all flex items-center gap-1"
+                              className="btn-primary text-xs px-3 py-1.5 rounded-xl flex items-center gap-1"
                             >
                               <FaFileSignature /> Sign & Approve
                             </button>
@@ -631,7 +619,7 @@ const InstructorDashboard = () => {
                           {item.student?._id && (
                             <Link
                               to={`/chat?userId=${item.student._id}`}
-                              className="bg-cyan-950/80 hover:bg-cyan-500 hover:text-black text-cyan-300 border border-cyan-400/40 font-semibold text-xs px-3 py-1.5 rounded-xl transition-all inline-flex items-center gap-1.5"
+                              className="btn-secondary text-xs px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5"
                             >
                               <FaComments /> Chat
                             </Link>
@@ -649,41 +637,41 @@ const InstructorDashboard = () => {
 
       {/* Teacher Digital Signature Modal */}
       {signingEnrollment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="relative w-full max-w-lg bg-slate-900 border border-amber-500/40 rounded-3xl shadow-[0_0_50px_rgba(245,158,11,0.25)] p-6 text-white space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
+          <div className="relative w-full max-w-lg skeuo-leather rounded-3xl p-6 text-[#faf6ee] space-y-5">
             
-            <div className="flex justify-between items-center border-b border-white/10 pb-4">
+            <div className="flex justify-between items-center border-b border-black/70 pb-4">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-amber-500/20 text-amber-400 rounded-2xl border border-amber-500/40">
+                <div className="p-2.5 skeuo-well text-[#f3c46b] rounded-2xl">
                   <FaFileSignature className="text-xl" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Apply Digital Signature</h3>
-                  <p className="text-xs text-amber-300">Approve Student Digital Certificate</p>
+                  <h3 className="text-lg font-bold text-[#faf6ee]">Apply Digital Signature</h3>
+                  <p className="text-xs text-[#f3c46b]">Approve Student Digital Certificate</p>
                 </div>
               </div>
               <button
                 onClick={() => setSigningEnrollment(null)}
-                className="text-slate-400 hover:text-white text-lg p-1"
+                className="btn-secondary px-2.5 py-1 rounded-lg text-sm"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-3 bg-slate-950/70 p-4 rounded-2xl border border-white/10 text-xs">
+            <div className="space-y-2 skeuo-well p-4 rounded-2xl text-xs">
               <div>
-                <span className="text-slate-400">Student:</span>{" "}
-                <strong className="text-white">{signingEnrollment.student?.name}</strong> (
+                <span className="text-[#a9a295]">Student:</span>{" "}
+                <strong className="text-[#faf6ee]">{signingEnrollment.student?.name}</strong> (
                 {signingEnrollment.student?.email})
               </div>
               <div>
-                <span className="text-slate-400">Course:</span>{" "}
-                <strong className="text-sky-300">{signingEnrollment.course?.title}</strong>
+                <span className="text-[#a9a295]">Course:</span>{" "}
+                <strong className="text-[#f3c46b]">{signingEnrollment.course?.title}</strong>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-amber-300 mb-1.5 flex items-center gap-1">
+              <label className="block text-xs font-semibold text-[#f3c46b] mb-1.5 flex items-center gap-1">
                 <FaFileSignature /> Teacher Digital Signature & Verification Statement:
               </label>
               <textarea
@@ -691,28 +679,28 @@ const InstructorDashboard = () => {
                 value={signatureInput}
                 onChange={(e) => setSignatureInput(e.target.value)}
                 placeholder="Enter digital signature statement..."
-                className="w-full p-3 bg-slate-950 border border-amber-500/40 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 font-mono"
+                className="input-field text-xs font-mono"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
-                This digital signature will be embedded on the student's official Canva certificate.
+              <p className="text-[11px] text-[#a9a295] mt-1">
+                This digital signature will be embedded on the student's official certificate.
               </p>
             </div>
 
             <div className="flex justify-end gap-3 pt-2">
               <button
                 onClick={() => setSigningEnrollment(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-xs border border-white/10"
+                className="btn-secondary px-4 py-2 text-xs"
               >
                 Cancel
               </button>
               <button
                 disabled={submittingCert}
                 onClick={handleApproveCertificate}
-                className="px-5 py-2 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-extrabold rounded-xl text-xs flex items-center gap-2 shadow-lg transition-all disabled:opacity-50"
+                className="btn-primary px-5 py-2 text-xs flex items-center gap-2 disabled:opacity-50"
               >
                 {submittingCert ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 border-2 border-[#191106] border-t-transparent rounded-full animate-spin"></div>
                     <span>Signing...</span>
                   </>
                 ) : (
@@ -727,6 +715,7 @@ const InstructorDashboard = () => {
         </div>
       )}
 
+      </div>
     </div>
   );
 };

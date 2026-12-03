@@ -13,7 +13,7 @@ const AI_FEATURES = [
     name: "Quiz AI",
     tagline: "AI-Generated Interactive Knowledge Quizzes",
     icon: FaBrain,
-    color: "from-cyan-500 to-blue-600",
+    color: "from-[#e0a444] to-[#996012]",
     badge: "Quiz Generator"
   },
   {
@@ -21,7 +21,7 @@ const AI_FEATURES = [
     name: "AI Course Bot",
     tagline: "Interactive Course & Learning Assistant",
     icon: FaRobot,
-    color: "from-purple-500 to-indigo-600",
+    color: "from-[#3b82f6] to-[#1e3a8a]",
     badge: "Conversational"
   },
   {
@@ -29,7 +29,7 @@ const AI_FEATURES = [
     name: "Resume & Document Analyzer",
     tagline: "Instant Document & Resume Evaluation",
     icon: FaFileAlt,
-    color: "from-emerald-500 to-teal-600",
+    color: "from-[#10b981] to-[#065f46]",
     badge: "ATS Smart"
   }
 ];
@@ -60,31 +60,29 @@ const AIFeatures = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-20 pt-24 px-4 sm:px-6">
-      {/* Top Banner & Control Center */}
+    <div className="min-h-screen skeuo-bg-ai text-[#f5f0e6] pb-20 pt-24 px-4 sm:px-6">
+      {/* Top Console Control Center */}
       <div className="max-w-7xl mx-auto mb-8">
-        <div className="relative glass-card p-6 md:p-8 rounded-3xl border border-cyan-500/30 overflow-hidden shadow-[0_0_50px_rgba(56,189,248,0.15)]">
-          {/* Ambient Glow */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
+        <div className="relative skeuo-card p-6 md:p-8 rounded-3xl overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3">
-                <HiSparkles className="animate-spin text-cyan-400 text-sm" />
-                EduPortal AI Hub
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 skeuo-badge text-xs uppercase tracking-wider mb-3">
+                <HiSparkles className="text-[#f3c46b] text-sm" />
+                EduPortal AI Workbench
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-100 to-sky-400 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#faf6ee] tracking-tight">
                 AI Features Suite
               </h1>
-              <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+              <p className="text-[#d6cfc2] text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
                 Explore our suite of intelligent AI tools: Quiz AI for generating interactive knowledge quizzes from your study material, AI Course Bot for instant course recommendations, and Resume Analyzer for document evaluation.
               </p>
             </div>
           </div>
 
-          {/* Feature Selection Cards / Navigation Bar */}
-          <div className="mt-8 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="skeuo-divider my-6"></div>
+
+          {/* Skeuomorphic Recessed Switcher Tray */}
+          <div className="skeuo-tab-rail grid grid-cols-1 md:grid-cols-3 gap-3 p-2.5">
             {AI_FEATURES.map((feature) => {
               const Icon = feature.icon;
               const isSelected = feature.id === selectedFeature;
@@ -93,27 +91,31 @@ const AIFeatures = () => {
                 <button
                   key={feature.id}
                   onClick={() => handleSelectFeature(feature.id)}
-                  className={`flex items-center gap-4 p-4 rounded-2xl border text-left transition-all duration-300 ${
+                  className={`flex items-center gap-4 p-4 rounded-xl text-left transition-all duration-150 ${
                     isSelected
-                      ? "bg-slate-900/90 border-cyan-400 shadow-[0_0_25px_rgba(56,189,248,0.3)] scale-[1.02]"
-                      : "bg-slate-900/40 border-white/10 hover:border-white/25 hover:bg-slate-900/70"
+                      ? "skeuo-card border-[#e6b45c] shadow-[inset_0_1px_0_rgba(255,244,214,0.35),0_6px_14px_rgba(0,0,0,0.75)] translate-y-[-1px]"
+                      : "hover:bg-white/5 text-[#a9a295]"
                   }`}
                 >
                   <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br ${feature.color} text-white shadow-md flex-shrink-0`}
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-b ${feature.color} text-white border border-white/25 border-b-black/60 shadow-md flex-shrink-0`}
                   >
-                    <Icon className="text-2xl" />
+                    <Icon className="text-2xl drop-shadow" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className={`font-bold text-base truncate ${isSelected ? "text-cyan-300" : "text-slate-200"}`}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`font-bold text-base truncate ${isSelected ? "text-[#f3c46b]" : "text-[#e5dfd3]"}`}>
                         {feature.name}
                       </span>
-                      {isSelected && (
-                        <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-                      )}
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                          isSelected
+                            ? "bg-emerald-400 shadow-[0_0_8px_#34d399]"
+                            : "bg-[#090b0e] border border-white/15 shadow-inner"
+                        }`}
+                      ></span>
                     </div>
-                    <p className="text-slate-400 text-xs truncate mt-1">{feature.tagline}</p>
+                    <p className="text-[#a9a295] text-xs truncate mt-1">{feature.tagline}</p>
                   </div>
                 </button>
               );
@@ -122,14 +124,14 @@ const AIFeatures = () => {
         </div>
       </div>
 
-      {/* Selected Feature Content Display Area */}
+      {/* Selected Feature Content */}
       <div className="max-w-7xl mx-auto">
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedFeature}
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
           >
             {selectedFeature === "notebooklm" && <NotebookLMStudio />}

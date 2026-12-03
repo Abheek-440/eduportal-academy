@@ -96,55 +96,51 @@ const Home = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-sky-950/80 via-slate-900/80 to-indigo-950/80 border border-cyan-500/30 text-white rounded-[2rem] p-12 mb-12 shadow-[0_0_30px_rgba(56,189,248,0.2)] relative overflow-hidden group">
+      {/* Skeuomorphic Stitched Leather & Brass Hero Banner */}
+      <div className="skeuo-leather skeuo-bg-hero text-[#faf6ee] rounded-[2rem] p-10 md:p-12 mb-12 relative overflow-hidden group">
         <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
-          <div className="w-20 h-20 bg-cyan-950/50 border border-cyan-400/40 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(56,189,248,0.3)] group-hover:scale-110 transition-transform duration-500">
-            <FaBookOpen className="text-4xl text-cyan-400" />
+          <div className="w-20 h-20 skeuo-card rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+            <FaBookOpen className="text-4xl text-[#f3c46b] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" />
           </div>
           <div>
-            <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-sky-400">
+            <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight text-[#faf6ee] drop-shadow-[0_3px_5px_rgba(0,0,0,0.9)]">
               Unlock Your Potential
             </h1>
-            <p className="text-lg md:text-xl text-slate-300 max-w-2xl font-medium">
+            <p className="text-lg md:text-xl text-[#e2dacb] max-w-2xl font-medium drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
               Discover, manage, and explore high-quality online courses tailored for your success.
             </p>
           </div>
         </div>
-
-        {/* Abstract shapes */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1.5s' }}></div>
       </div>
 
       <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
-        <div className="glass-card px-6 py-4 flex items-center gap-4 border border-cyan-500/30 min-w-[200px] justify-center md:justify-start">
-          <div className="bg-slate-950/60 border border-cyan-400/40 w-12 h-12 rounded-xl flex items-center justify-center shadow-[0_0_10px_rgba(56,189,248,0.2)]">
-            <span className="text-2xl font-bold text-cyan-400">
+        <div className="skeuo-card px-6 py-4 flex items-center gap-4 min-w-[220px] justify-center md:justify-start">
+          <div className="skeuo-well w-12 h-12 rounded-xl flex items-center justify-center">
+            <span className="text-2xl font-bold text-[#f3c46b]">
               {courses.length}
             </span>
           </div>
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="text-lg font-bold text-[#faf6ee]">
             Active Courses
           </h2>
         </div>
 
         <div className="relative w-full md:w-[500px]">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <FaSearch className="text-slate-400" />
+            <FaSearch className="text-[#a9a295]" />
           </div>
           <input
             type="text"
             placeholder="Search courses by title..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="input-field pl-12 pr-12 shadow-sm"
+            className="input-field pl-12 pr-12"
           />
 
           {search && (
             <button
               onClick={clearSearch}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-red-500 transition-colors"
+              className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#a9a295] hover:text-red-400 transition-colors"
             >
               <FaTimes />
             </button>
@@ -154,14 +150,14 @@ const Home = () => {
 
       {loading ? (
         <div className="flex justify-center items-center py-32">
-          <div className="w-16 h-16 border-4 border-cyan-400 border-t-cyan-600 rounded-full animate-spin"></div>
+          <div className="w-16 h-16 border-4 border-[#f3c46b] border-t-[#996012] rounded-full animate-spin shadow-lg"></div>
         </div>
       ) : courses.length === 0 ? (
-        <div className="text-center py-32 glass-card border border-dashed border-white/10">
-          <h3 className="text-2xl font-bold text-white mb-2">
+        <div className="text-center py-28 skeuo-leather">
+          <h3 className="text-2xl font-bold text-[#faf6ee] mb-2">
             No courses found
           </h3>
-          <p className="text-gray-300">
+          <p className="text-[#d6cfc2]">
             Try searching with a different keyword or check back later.
           </p>
         </div>
